@@ -1,0 +1,14 @@
+# compose.yaml = บอก Docker ว่าโครงการนี้มีบริการอะไรบ้าง รันอย่างไร เปิดพอร์ตไหน เก็บข้อมูลที่ไหน
+services:
+  web:
+    build: .
+    ports:
+      - "${APP_PORT:-3000}:3000"   # พอร์ตของเครื่องเรา : พอร์ตใน container (ถ้า 3000 ไม่ว่าง ตั้ง APP_PORT ในไฟล์ .env)
+    environment:
+      ADMIN_KEY: ${ADMIN_KEY:-demo-change-me}   # รหัสเจ้าหน้าที่ ตั้งค่าจริงในไฟล์ .env (ห้ามส่งขึ้น GitHub)
+    volumes:
+      - appdata:/app/data    # เก็บไฟล์ฐานข้อมูลไว้นอก container ลบ container แล้วข้อมูลยังอยู่
+    restart: unless-stopped
+
+volumes:
+  appdata:

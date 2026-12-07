@@ -1,0 +1,45 @@
+ตรวจ `git status` เรียบร้อยแล้ว พบไฟล์แก้ไข 4 ไฟล์และไฟล์ใหม่ 2 ไฟล์ (อยู่บน branch `main`) ขั้นตอนต่อไปจะ stage และ commit ด้วยข้อความภาษาไทยครับ
+ตรวจ `git status` และทำ commit เรียบร้อยแล้ว (ยังไม่ได้ push ครับ)
+
+### ไฟล์ที่เปลี่ยนแปลง (จาก `git status`)
+- **แก้ไข (modified) 4 ไฟล์**
+  - [site.json](file:///D:/work/CEAI/Build-and-Launch-Productivity-App-with-AI/workshop-day1/p1-run/my-service-guide/content/site.json) — ข้อมูลหน่วยงานและช่องทางติดต่อ
+  - [faq.md](file:///D:/work/CEAI/Build-and-Launch-Productivity-App-with-AI/workshop-day1/p1-run/my-service-guide/content/faq.md) — เพิ่มคำถามพบบ่อยทั่วไป 2 ข้อ
+  - [page.tsx](file:///D:/work/CEAI/Build-and-Launch-Productivity-App-with-AI/workshop-day1/p1-run/my-service-guide/src/app/page.tsx) — เพิ่มแถบ **บริการที่ใช้บ่อย** 3 ปุ่มแรกตาม `order`
+  - [page.tsx](file:///D:/work/CEAI/Build-and-Launch-Productivity-App-with-AI/workshop-day1/p1-run/my-service-guide/src/app/service/%5Bslug%5D/page.tsx) — วางปุ่ม **พิมพ์หน้านี้** ใต้ชื่อบริการ
+- **เพิ่มใหม่ (untracked) 2 ไฟล์**
+  - [vehicle-booking.md](file:///D:/work/CEAI/Build-and-Launch-Productivity-App-with-AI/workshop-day1/p1-run/my-service-guide/content/services/vehicle-booking.md) — บริการใหม่ **ขอใช้รถยนต์ส่วนกลาง**
+  - [PrintButton.tsx](file:///D:/work/CEAI/Build-and-Launch-Productivity-App-with-AI/workshop-day1/p1-run/my-service-guide/src/components/PrintButton.tsx) — ปุ่มพิมพ์หน้าที่ซ่อนตัวเองเมื่อพิมพ์
+
+### ผลการ commit
+- **Branch**: `main`
+- **Commit**: `9db804f`
+- **ข้อความ**: `ปรับข้อมูลหน่วยงาน เพิ่มบริการขอใช้รถ เพิ่มคำถามพบบ่อย และปรับหน้าแรกกับปุ่มพิมพ์`
+- **สถานะปัจจุบัน**: `working tree clean` (นำหน้า `origin/main` อยู่ 1 commit และยังไม่ได้ push)
+
+---
+
+### ขั้นตอนที่ต้องทำเองเพื่อส่งขึ้นออนไลน์
+
+#### 1. สร้าง repository ใหม่บน GitHub
+1. เข้า [https://github.com/new](https://github.com/new) (ล็อกอินบัญชี GitHub ของคุณ)
+2. ตั้งชื่อ repository เช่น `my-service-guide` และเลือกเป็น **Public** (หรือ Private ตามต้องการ)
+3. **ไม่ต้องติ๊ก** Add a README, `.gitignore` หรือ license (ปล่อยให้เป็น repo เปล่า) แล้วกด **Create repository**
+4. คัดลอก URL ของ repo ใหม่ เช่น `https://github.com/<username>/my-service-guide.git`
+
+#### 2. เปลี่ยน remote และ push โค้ดขึ้น GitHub
+เปิด terminal ในโฟลเดอร์ `my-service-guide` แล้วรันคำสั่งต่อไปนี้ (แทน `<URL ของ repo ใหม่>` ด้วย URL ที่คัดลอกมา):
+```powershell
+cd my-service-guide
+git remote set-url origin <URL ของ repo ใหม่>
+git remote -v
+git push -u origin main
+```
+*(ตรวจจาก `git remote -v` ว่า `origin` ชี้ไปที่ GitHub repo ใหม่ของคุณแทนไฟล์ต้นแบบเดิมแล้ว จากนั้นจึง `push`)*
+
+#### 3. Import และ Deploy ที่ Vercel
+1. เข้า [https://vercel.com](https://vercel.com) แล้วล็อกอินด้วยบัญชี GitHub
+2. กด **Add New… → Project**
+3. เลือก repository `my-service-guide` ที่เพิ่ง push ขึ้นไป แล้วกด **Import**
+4. ไม่ต้องตั้งค่า build เพิ่มเติม (Vercel จะตรวจจับ Next.js ให้อัตโนมัติ) จากนั้นกด **Deploy**
+5. รอ build เสร็จแล้วเปิดลิงก์ `.vercel.app` เพื่อตรวจหน้าเว็บจริงได้เลยครับ (และเมื่อมีการ `git push` ครั้งต่อไป Vercel จะ deploy อัปเดตให้อัตโนมัติ)

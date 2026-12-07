@@ -1,0 +1,22 @@
+เพิ่มระบบตรวจจับและแสดงรายการเวลาชนกันตามนิยามใน [PLAN.md](file:///D:/work/CEAI/Build-and-Launch-Productivity-App-with-AI/workshop-day1/p2-room-schedule/PLAN.md) เรียบร้อยแล้วครับ (ไม่ได้แก้ไขไฟล์ [room-bookings.csv](file:///D:/work/CEAI/Build-and-Launch-Productivity-App-with-AI/workshop-day1/p2-room-schedule/room-bookings.csv)):
+
+### สิ่งที่ปรับเพิ่ม
+- **[index.html](file:///D:/work/CEAI/Build-and-Launch-Productivity-App-with-AI/workshop-day1/p2-room-schedule/index.html)**:
+  - เพิ่มป้ายแสดงจำนวนคู่ที่ชนกันด้านบนของหน้า (`#conflict-count-pill`) กดแล้วเลื่อนลงไปยังตารางรายการคู่ที่ชนได้ทันที
+  - เพิ่มส่วนแสดงรายการคู่ที่ชนกัน (`#conflict-section`) ไว้ด้านล่างตารางรายสัปดาห์
+- **[app.js](file:///D:/work/CEAI/Build-and-Launch-Productivity-App-with-AI/workshop-day1/p2-room-schedule/app.js)**:
+  - เพิ่มฟังก์ชัน `detectConflicts()` ตรวจจับเฉพาะรายการที่ **ห้องเดียวกัน**, **วันเดียวกัน**, และ **`startA < endB && startB < endA`** (รายการที่จบและเริ่มต่อกันพอดี เช่น `BK-001` กับ `BK-002` ที่ `10:30` ไม่ถูกนับว่าชน)
+  - ใส่คลาส `.is-conflict` และป้ายคำว่า **`ชน`** กำกับบนกล่องรายการที่มีเวลาชนกัน (พร้อมระบุคู่กรณีใน tooltip เมื่อชี้เมาส์)
+  - เรนเดอร์ตารางรายการคู่ที่ชนใต้ตาราง แสดงครบทั้ง **เลขที่จองทั้งสองรายการ**, **ห้อง**, **วันที่**, และ **ช่วงเวลาที่ทับกัน** (คลิกที่แถวเพื่อเลื่อนขึ้นไปเน้นกล่องทั้งสองบนตารางได้)
+- **[style.css](file:///D:/work/CEAI/Build-and-Launch-Productivity-App-with-AI/workshop-day1/p2-room-schedule/style.css)**:
+  - จัดสไตล์ขอบสีแดงและป้าย **`ชน`** บนกล่องรายการที่มีเวลาชนกัน, ป้ายสรุปจำนวนคู่ด้านบน, และตารางสรุปคู่ที่ชนด้านล่าง
+
+### ผลทดสอบตรรกะกับข้อมูลจริง
+ทดสอบกับข้อมูลทั้ง 40 รายการใน [room-bookings.csv](file:///D:/work/CEAI/Build-and-Launch-Productivity-App-with-AI/workshop-day1/p2-room-schedule/room-bookings.csv) พบครบ **5 คู่ (10 กล่อง)** และยืนยันว่า `BK-001` กับ `BK-002` (ต่อกันที่ `10:30`) ไม่ถูกนับว่าชน:
+1. `2026-12-14` | ห้องประชุม 1: `BK-003` ↔ `BK-004` (ทับกัน `14:00–15:00`)
+2. `2026-12-15` | ห้องประชุม 2: `BK-009` ↔ `BK-010` (ทับกัน `09:30–10:00`)
+3. `2026-12-16` | ห้องปัญญาประดิษฐ์ประยุกต์: `BK-017` ↔ `BK-018` (ทับกัน `11:00–12:00`)
+4. `2026-12-17` | ห้องประชุมเล็ก: `BK-026` ↔ `BK-027` (ทับกัน `09:30–10:00`)
+5. `2026-12-18` | ห้องประชุม 2: `BK-034` ↔ `BK-035` (ทับกัน `13:30–14:30`)
+
+สามารถรีเฟรชหน้าเว็บที่รันด้วย `npx serve` เพื่อตรวจสอบได้เลยครับ

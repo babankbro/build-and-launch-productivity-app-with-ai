@@ -1,0 +1,23 @@
+อ่านคู่มือ Next.js ใน `node_modules/next/dist/docs/` และโค้ดหน้าแรกกับหน้าบริการเรียบร้อยแล้ว ขั้นตอนต่อไปจะเพิ่มแถบ **บริการที่ใช้บ่อย** ในหน้าแรก และสร้างปุ่ม **พิมพ์หน้านี้** (Client Component พร้อมคลาสซ่อนตอนพิมพ์) ในหน้าบริการครับ
+แก้ไขโค้ดหน้าแรกและหน้าบริการครบทั้ง 2 จุดเรียบร้อยแล้ว ขั้นตอนต่อไปจะรัน `npm run check` และ `npm run build` เพื่อตรวจสอบความถูกต้องครับ
+กำลังรอผลการรัน `npm run build` สักครู่ครับ
+`npm run build` กำลังเสร็จสิ้นในเบื้องหลัง รอสักครู่ครับ
+
+ปรับหน้าตาครบทั้ง 2 จุดโดยไม่เปลี่ยนโครงเนื้อหา และตรวจสอบผ่านทั้งหมดครับ
+
+### ไฟล์ที่แก้ไข / เพิ่ม
+1. [page.tsx](file:///D:/work/CEAI/Build-and-Launch-Productivity-App-with-AI/workshop-day1/p1-run/my-service-guide/src/app/page.tsx) (หน้าแรก)
+   - เพิ่มแถบ **บริการที่ใช้บ่อย:** ไว้ใต้ข้อความแนะนำ (`SITE.description`) แสดงปุ่มลัด 3 ปุ่มแรกตามลำดับ `order` (`ขอใช้ห้องประชุม`, `แจ้งซ่อมอุปกรณ์คอมพิวเตอร์`, `ขอหนังสือรับรอง`) ลิงก์ตรงไปยังหน้าบริการแต่ละเรื่อง
+2. [PrintButton.tsx](file:///D:/work/CEAI/Build-and-Launch-Productivity-App-with-AI/workshop-day1/p1-run/my-service-guide/src/components/PrintButton.tsx) (ไฟล์ใหม่ — Client Component)
+   - ปุ่ม **พิมพ์หน้านี้** ที่เรียก `window.print()` พร้อมคลาส `no-print print:hidden` เพื่อให้ซ่อนอัตโนมัติเวลาพิมพ์
+3. [page.tsx](file:///D:/work/CEAI/Build-and-Launch-Productivity-App-with-AI/workshop-day1/p1-run/my-service-guide/src/app/service/%5Bslug%5D/page.tsx) (หน้าบริการ)
+   - นำ `<PrintButton />` มาวางไว้ใต้ชื่อบริการ (`<h1>`) พร้อมคลาส `no-print print:hidden` บนกล่องหุ้ม
+
+### ผลการตรวจสอบ
+- `npm run check` — ผ่าน (ตรวจ 5 ไฟล์ พบปัญหา 0 จุด)
+- `npm run build` — ผ่าน (คอมไพล์ TypeScript และสร้างหน้า static ครบ 11 หน้า)
+
+### หน้าที่ต้องเปิดเพื่อตรวจ
+รัน `npm run dev` (หรือ `npm run start`) ในโฟลเดอร์ `my-service-guide` แล้วเปิดตรวจ:
+1. **หน้าแรก** (`http://localhost:3000/`) — ตรวจแถบ **บริการที่ใช้บ่อย** ใต้ข้อความแนะนำ และลองคลิกปุ่มลัดทั้ง 3 ปุ่ม
+2. **หน้าบริการใดก็ได้** เช่น `http://localhost:3000/service/room-booking/` หรือ `http://localhost:3000/service/vehicle-booking/` — ตรวจปุ่ม **พิมพ์หน้านี้** ใต้ชื่อบริการ และกดปุ่ม (หรือกด `Ctrl+P`) เพื่อตรวจว่าปุ่มถูกซ่อนในหน้าตัวอย่างก่อนพิมพ์ครับ

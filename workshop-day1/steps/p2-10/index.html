@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ตารางการใช้ห้องประชุมรายสัปดาห์</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.jsdelivr.net/npm/papaparse@5.4.1/papaparse.min.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <div class="page-shell">
+    <!-- 1. การ์ดสรุป 4 ใบ ด้านบนสุด -->
+    <section id="summary-cards" class="summary-grid" aria-label="สรุปภาพรวมการจองห้องประชุม" hidden>
+      <article class="summary-card">
+        <div class="summary-card-label">จำนวนการจองทั้งหมด</div>
+        <div class="summary-card-value-row">
+          <span id="stat-total-bookings" class="summary-card-value">-</span>
+          <span class="summary-card-unit">รายการ</span>
+        </div>
+        <div id="stat-total-meta" class="summary-card-meta"></div>
+      </article>
+
+      <a id="stat-conflict-card" class="summary-card summary-card-link" href="#conflict-section">
+        <div class="summary-card-label">จำนวนคู่ที่ชนกัน</div>
+        <div class="summary-card-value-row">
+          <span id="stat-conflict-pairs" class="summary-card-value">-</span>
+          <span class="summary-card-unit">คู่</span>
+        </div>
+        <div id="stat-conflict-meta" class="summary-card-meta"></div>
+      </a>
+
+      <article id="stat-top-room-card" class="summary-card">
+        <div class="summary-card-label">ห้องที่ถูกจองมากที่สุด</div>
+        <div class="summary-card-room-row">
+          <span id="stat-top-room-dot" class="room-dot" aria-hidden="true"></span>
+          <span id="stat-top-room" class="summary-card-value summary-card-value-room">-</span>
+        </div>
+        <div id="stat-top-room-meta" class="summary-card-meta"></div>
+      </article>
+
+      <article class="summary-card">
+        <div class="summary-card-label">ชั่วโมงการใช้ห้องรวม</div>
+        <div class="summary-card-value-row">
+          <span id="stat-total-hours" class="summary-card-value">-</span>
+          <span class="summary-card-unit">ชั่วโมง</span>
+        </div>
+        <div id="stat-hours-meta" class="summary-card-meta"></div>
+      </article>
+
+      <article id="stat-overcap-card" class="summary-card summary-card-overcap">
+        <div class="summary-card-label">เกินความจุห้อง</div>
+        <div class="summary-card-value-row">
+          <span id="stat-overcap-count" class="summary-card-value">-</span>
+          <span class="summary-card-unit">รายการ</span>
+        </div>
+        <div id="stat-overcap-meta" class="summary-card-meta"></div>
+      </article>
+    </section>
+
+    <!-- 2. แถบตัวกรอง ใต้การ์ดสรุป -->
+    <section id="filter-bar" class="filter-bar" aria-label="ตัวกรองรายการจองห้องประชุม" hidden>
+      <div class="filter-controls">
+        <div class="filter-field">
+          <label class="filter-label" for="filter-room">ห้องประชุม</label>
+          <select id="filter-room" class="filter-select">
+            <option value="">ทุกห้อง</option>
+          </select>
+        </div>
+
+        <div class="filter-field">
+          <label class="filter-label" for="filter-department">หน่วยงาน</label>
+          <select id="filter-department" class="filter-select">
+            <option value="">ทุกหน่วยงาน</option>
+          </select>
+        </div>
+
+        <div class="filter-actions">
+          <button
+            id="filter-conflicts-btn"
+            type="button"
+            class="filter-toggle-btn"
+            aria-pressed="false"
+          >
+            <span class="toggle-dot" aria-hidden="true"></span>
+            แสดงเฉพาะรายการที่ชน
+          </button>
+
+          <button
+            id="filter-reset-btn"
+            type="button"
+            class="filter-reset-btn"
+            disabled
+          >
+            ล้างตัวกรอง
+          </button>
+        </div>
+      </div>
+
+      <div id="filter-result-summary" class="filter-result-summary" aria-live="polite"></div>
+    </section>
+
+    <!-- 2. หัวข้อและช่วงวันที่ของสัปดาห์ ใต้การ์ดสรุป -->
+    <header class="page-header">
+      <div class="header-title-group">
+        <h1>ตารางการใช้ห้องประชุมรายสัปดาห์</h1>
+        <p id="week-range" class="header-subtitle">กำลังโหลดข้อมูลตารางการจอง...</p>
+      </div>
+      <div class="header-actions">
+        <label class="file-upload-btn" for="csv-file-input">
+          เลือกไฟล์ CSV
+          <input id="csv-file-input" class="sr-only" type="file" accept=".csv,text/csv">
+        </label>
+      </div>
+    </header>
+
+    <!-- 3. คำอธิบายสีประจำห้อง -->
+    <section id="room-legend" class="room-legend" aria-label="คำอธิบายสีประจำห้องประชุม" hidden></section>
+
+    <!-- สถานะการโหลด / ข้อผิดพลาด -->
+    <section id="status-banner" class="status-banner" role="status" aria-live="polite">
+      กำลังอ่านข้อมูลจากไฟล์ room-bookings.csv ...
+    </section>
+
+    <!-- 4. ตารางการใช้ห้องประชุมรายสัปดาห์ -->
+    <main class="schedule-card" aria-label="ตารางการใช้ห้องประชุมรายสัปดาห์">
+      <div id="empty-filter-state" class="empty-filter-state" role="status" hidden>
+        <div class="empty-filter-title">ไม่พบรายการจองที่ตรงตามเงื่อนไขที่เลือก</div>
+        <p id="empty-filter-detail" class="empty-filter-detail"></p>
+        <button id="empty-reset-btn" type="button" class="empty-reset-btn">ล้างตัวกรองทั้งหมด</button>
+      </div>
+      <div class="schedule-scroll">
+        <div id="schedule-grid" class="schedule-grid" hidden></div>
+      </div>
+      <div id="schedule-mobile-list" class="schedule-mobile-list" aria-label="รายการจองเรียงตามวัน" hidden></div>
+    </main>
+
+    <!-- 5. รายการคู่ที่เวลาชนกัน ใต้ตาราง -->
+    <section id="conflict-section" class="conflict-section" aria-label="รายการคู่ที่เวลาชนกัน" hidden></section>
+  </div>
+
+  <!-- หน้าต่างรายละเอียดการจอง -->
+  <div id="booking-modal-backdrop" class="modal-backdrop" hidden>
+    <div
+      id="booking-detail-modal"
+      class="modal-dialog"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="modal-title"
+    >
+      <div class="modal-header">
+        <div class="modal-header-main">
+          <div id="modal-status-badges" class="modal-status-badges"></div>
+          <h2 id="modal-title" class="modal-title"></h2>
+        </div>
+        <button
+          id="modal-close-x"
+          type="button"
+          class="modal-close-x"
+          aria-label="ปิดหน้าต่างรายละเอียด"
+        >
+          &times;
+        </button>
+      </div>
+
+      <div class="modal-body">
+        <dl class="detail-list">
+          <div class="detail-row">
+            <dt>เลขที่จอง</dt>
+            <dd id="modal-booking-id" class="detail-value-code"></dd>
+          </div>
+          <div class="detail-row">
+            <dt>หน่วยงาน</dt>
+            <dd id="modal-department"></dd>
+          </div>
+          <div class="detail-row">
+            <dt>ห้อง</dt>
+            <dd id="modal-room"></dd>
+          </div>
+          <div class="detail-row">
+            <dt>วันเวลา</dt>
+            <dd id="modal-datetime"></dd>
+          </div>
+          <div class="detail-row">
+            <dt>จำนวนผู้เข้าร่วม</dt>
+            <dd id="modal-attendees"></dd>
+          </div>
+        </dl>
+
+        <div id="modal-alerts" class="modal-alerts" hidden></div>
+      </div>
+
+      <div class="modal-footer">
+        <button id="modal-close-btn" type="button" class="modal-close-btn">ปิด</button>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

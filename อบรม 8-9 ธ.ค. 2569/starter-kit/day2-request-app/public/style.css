@@ -1,0 +1,65 @@
+/* CSS = ภาษาที่กำหนด "หน้าตา" ของหน้าเว็บ (สี ขนาด ระยะห่าง การจัดวาง) */
+:root {
+  --page: #f9f9f9;
+  --surface: #ffffff;
+  --text: #191919;
+  --text-2: #666666;
+  --border: rgba(11, 11, 11, 0.1);
+  --grid: #e7e7e7;
+  --series: #257de0;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--page);
+  color: var(--text);
+  font-family: system-ui, -apple-system, "Segoe UI", "Leelawadee UI", sans-serif;
+  line-height: 1.5;
+}
+header.top {
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  padding: 12px 20px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 24px;
+  align-items: center;
+}
+header.top h1 { font-size: 1.1rem; margin: 0; }
+header.top nav a { color: var(--text-2); text-decoration: none; margin-right: 16px; }
+header.top nav a.active, header.top nav a:hover { color: var(--series); }
+main { max-width: 1100px; margin: 0 auto; padding: 20px; }
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 16px;
+}
+.filters { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 16px; }
+label { font-size: 0.85rem; color: var(--text-2); display: block; margin-bottom: 4px; }
+select, input, textarea, button {
+  font: inherit;
+  padding: 8px 10px;
+  border: 1px solid #c2c2c2;
+  border-radius: 8px;
+  background: var(--surface);
+  color: var(--text);
+}
+button { background: var(--series); color: #fff; border-color: var(--series); cursor: pointer; }
+button.ghost { background: var(--surface); color: var(--text); border-color: #c2c2c2; }
+.kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; margin-bottom: 16px; }
+.kpi .value { font-size: 2rem; font-weight: 600; }
+.kpi .name { color: var(--text-2); font-size: 0.9rem; }
+.charts { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 12px; margin-bottom: 16px; }
+.charts .wide { grid-column: 1 / -1; }
+.card h2 { font-size: 1rem; margin: 0 0 8px; }
+.chart-box { position: relative; height: 260px; }
+table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+th, td { text-align: left; padding: 8px; border-bottom: 1px solid var(--grid); }
+th { color: var(--text-2); font-weight: 500; }
+.table-wrap { overflow-x: auto; }
+.form-grid { display: grid; gap: 14px; max-width: 560px; }
+.form-grid input, .form-grid select, .form-grid textarea { width: 100%; }
+.msg { padding: 10px 12px; border-radius: 8px; border: 1px solid var(--border); background: #f3f8fe; }
+.msg.error { background: #fdf1f1; }
+.muted { color: var(--text-2); font-size: 0.85rem; }

@@ -1,0 +1,1 @@
+clone โปรเจกต์จาก https://github.com/babankbro/service-guide-template.git ลงโฟลเดอร์ my-service-guide ในโฟลเดอร์นี้ แล้วรัน npm install ในโฟลเดอร์นั้น จากนั้นอ่าน README.md และ AGENTS.md แล้วสรุปให้ฉันเป็นภาษาไทยว่า เว็บนี้ทำอะไร เนื้อหาอยู่ที่ไฟล์ใด และถ้าจะเพิ่มบริการใหม่ต้องทำอย่างไร ยังไม่ต้องแก้ไฟล์ใด

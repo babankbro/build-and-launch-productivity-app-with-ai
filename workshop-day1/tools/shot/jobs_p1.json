@@ -1,0 +1,113 @@
+[
+ {
+  "dir": "D:/work/CEAI/Build-and-Launch-Productivity-App-with-AI/workshop-day1/steps/p1-00",
+  "out": "D:/work/CEAI/Build-and-Launch-Productivity-App-with-AI/workshop-day1/shots/p1-00-home.jpg",
+  "height": 860
+ },
+ {
+  "dir": "D:/work/CEAI/Build-and-Launch-Productivity-App-with-AI/workshop-day1/steps/p1-00",
+  "path": "/service/room-booking/",
+  "out": "D:/work/CEAI/Build-and-Launch-Productivity-App-with-AI/workshop-day1/shots/p1-00-service.jpg",
+  "height": 1180,
+  "width": 1200
+ },
+ {
+  "dir": "D:/work/CEAI/Build-and-Launch-Productivity-App-with-AI/workshop-day1/steps/p1-00",
+  "out": "D:/work/CEAI/Build-and-Launch-Productivity-App-with-AI/workshop-day1/shots/p1-00-search.jpg",
+  "height": 640,
+  "actions": [
+   {
+    "click": "header button.w-full"
+   },
+   {
+    "type": [
+     "input[aria-label='คำค้น']",
+     "โปรเจกเตอร์"
+    ]
+   }
+  ],
+  "read": "[...document.querySelectorAll('.fixed ul li button')].map(b => b.innerText.replace(/\n/g, ' | ')).slice(0, 4)"
+ },
+ {
+  "dir": "D:/work/CEAI/Build-and-Launch-Productivity-App-with-AI/workshop-day1/steps/p1-00",
+  "out": "D:/work/CEAI/Build-and-Launch-Productivity-App-with-AI/workshop-day1/shots/p1-00-mobile.jpg",
+  "mobile": true
+ },
+ {
+  "dir": "D:/work/CEAI/Build-and-Launch-Productivity-App-with-AI/workshop-day1/steps/p1-03",
+  "path": "/service/vehicle-booking/",
+  "out": "D:/work/CEAI/Build-and-Launch-Productivity-App-with-AI/workshop-day1/shots/p1-03-service.jpg",
+  "height": 1500,
+  "width": 1200,
+  "read": "({h1: document.querySelector('h1').innerText, header: document.querySelector('header').innerText.split('\n').slice(0,2), menu: [...document.querySelectorAll('aside a')].map(a => a.innerText.trim())})"
+ },
+ {
+  "dir": "D:/work/CEAI/Build-and-Launch-Productivity-App-with-AI/workshop-day1/steps/p1-03",
+  "out": "D:/work/CEAI/Build-and-Launch-Productivity-App-with-AI/workshop-day1/shots/p1-03-home.jpg",
+  "height": 700,
+  "read": "document.querySelector('main section.grid').innerText.replace(/\n/g,' | ')"
+ },
+ {
+  "dir": "D:/work/CEAI/Build-and-Launch-Productivity-App-with-AI/workshop-day1/steps/p1-04",
+  "out": "D:/work/CEAI/Build-and-Launch-Productivity-App-with-AI/workshop-day1/shots/p1-04-search.jpg",
+  "height": 520,
+  "width": 1100,
+  "actions": [
+   {
+    "click": "header button.w-full"
+   },
+   {
+    "type": [
+     "input[aria-label='คำค้น']",
+     "รถตู้"
+    ]
+   }
+  ],
+  "read": "[...document.querySelectorAll('.fixed ul li button')].map(b => b.innerText.replace(/\n/g, ' | ')).slice(0, 4)"
+ },
+ {
+  "dir": "D:/work/CEAI/Build-and-Launch-Productivity-App-with-AI/workshop-day1/steps/p1-04",
+  "out": "D:/work/CEAI/Build-and-Launch-Productivity-App-with-AI/workshop-day1/shots/_t1.jpg",
+  "height": 520,
+  "actions": [
+   {
+    "click": "header button.w-full"
+   },
+   {
+    "type": [
+     "input[aria-label='คำค้น']",
+     "ที่จอดรถ"
+    ]
+   }
+  ],
+  "read": "[...document.querySelectorAll('.fixed ul li button')].map(b => b.innerText.replace(/\n/g, ' | ')).slice(0, 4)"
+ },
+ {
+  "dir": "D:/work/CEAI/Build-and-Launch-Productivity-App-with-AI/workshop-day1/steps/p1-04",
+  "out": "D:/work/CEAI/Build-and-Launch-Productivity-App-with-AI/workshop-day1/shots/_t2.jpg",
+  "height": 520,
+  "actions": [
+   {
+    "click": "header button.w-full"
+   },
+   {
+    "type": [
+     "input[aria-label='คำค้น']",
+     "หนังสือรับรอง"
+    ]
+   }
+  ],
+  "read": "[...document.querySelectorAll('.fixed ul li button')].map(b => b.innerText.replace(/\n/g, ' | ')).slice(0, 4)"
+ },
+ {
+  "dir": "D:/work/CEAI/Build-and-Launch-Productivity-App-with-AI/workshop-day1/steps/p1-05",
+  "out": "D:/work/CEAI/Build-and-Launch-Productivity-App-with-AI/workshop-day1/shots/p1-05-home.jpg",
+  "height": 760
+ },
+ {
+  "dir": "D:/work/CEAI/Build-and-Launch-Productivity-App-with-AI/workshop-day1/steps/p1-05",
+  "path": "/service/vehicle-booking/",
+  "out": "D:/work/CEAI/Build-and-Launch-Productivity-App-with-AI/workshop-day1/shots/p1-05-service.jpg",
+  "height": 760
+ }
+]

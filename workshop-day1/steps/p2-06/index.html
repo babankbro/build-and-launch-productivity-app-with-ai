@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ตารางการใช้ห้องประชุมรายสัปดาห์</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.jsdelivr.net/npm/papaparse@5.4.1/papaparse.min.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <div class="page-shell">
+    <!-- 1. การ์ดสรุป 4 ใบ ด้านบนสุด -->
+    <section id="summary-cards" class="summary-grid" aria-label="สรุปภาพรวมการจองห้องประชุม" hidden>
+      <article class="summary-card">
+        <div class="summary-card-label">จำนวนการจองทั้งหมด</div>
+        <div class="summary-card-value-row">
+          <span id="stat-total-bookings" class="summary-card-value">-</span>
+          <span class="summary-card-unit">รายการ</span>
+        </div>
+        <div id="stat-total-meta" class="summary-card-meta"></div>
+      </article>
+
+      <a id="stat-conflict-card" class="summary-card summary-card-link" href="#conflict-section">
+        <div class="summary-card-label">จำนวนคู่ที่ชนกัน</div>
+        <div class="summary-card-value-row">
+          <span id="stat-conflict-pairs" class="summary-card-value">-</span>
+          <span class="summary-card-unit">คู่</span>
+        </div>
+        <div id="stat-conflict-meta" class="summary-card-meta"></div>
+      </a>
+
+      <article id="stat-top-room-card" class="summary-card">
+        <div class="summary-card-label">ห้องที่ถูกจองมากที่สุด</div>
+        <div class="summary-card-room-row">
+          <span id="stat-top-room-dot" class="room-dot" aria-hidden="true"></span>
+          <span id="stat-top-room" class="summary-card-value summary-card-value-room">-</span>
+        </div>
+        <div id="stat-top-room-meta" class="summary-card-meta"></div>
+      </article>
+
+      <article class="summary-card">
+        <div class="summary-card-label">ชั่วโมงการใช้ห้องรวม</div>
+        <div class="summary-card-value-row">
+          <span id="stat-total-hours" class="summary-card-value">-</span>
+          <span class="summary-card-unit">ชั่วโมง</span>
+        </div>
+        <div id="stat-hours-meta" class="summary-card-meta"></div>
+      </article>
+    </section>
+
+    <!-- 2. หัวข้อและช่วงวันที่ของสัปดาห์ ใต้การ์ดสรุป -->
+    <header class="page-header">
+      <div class="header-title-group">
+        <h1>ตารางการใช้ห้องประชุมรายสัปดาห์</h1>
+        <p id="week-range" class="header-subtitle">กำลังโหลดข้อมูลตารางการจอง...</p>
+      </div>
+      <div class="header-actions">
+        <label class="file-upload-btn" for="csv-file-input">
+          เลือกไฟล์ CSV
+          <input id="csv-file-input" class="sr-only" type="file" accept=".csv,text/csv">
+        </label>
+      </div>
+    </header>
+
+    <!-- 3. คำอธิบายสีประจำห้อง -->
+    <section id="room-legend" class="room-legend" aria-label="คำอธิบายสีประจำห้องประชุม" hidden></section>
+
+    <!-- สถานะการโหลด / ข้อผิดพลาด -->
+    <section id="status-banner" class="status-banner" role="status" aria-live="polite">
+      กำลังอ่านข้อมูลจากไฟล์ room-bookings.csv ...
+    </section>
+
+    <!-- 4. ตารางการใช้ห้องประชุมรายสัปดาห์ -->
+    <main class="schedule-card" aria-label="ตารางการใช้ห้องประชุมรายสัปดาห์">
+      <div class="schedule-scroll">
+        <div id="schedule-grid" class="schedule-grid" hidden></div>
+      </div>
+    </main>
+
+    <!-- 5. รายการคู่ที่เวลาชนกัน ใต้ตาราง -->
+    <section id="conflict-section" class="conflict-section" aria-label="รายการคู่ที่เวลาชนกัน" hidden></section>
+  </div>
+</body>
+</html>

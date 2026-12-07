@@ -1,0 +1,12 @@
+สร้างเว็บ static ในโฟลเดอร์ `web/` และบันทึกผลการตรวจรับเรียบร้อยแล้วครับ (ไม่ได้เปิดเว็บเซิร์ฟเวอร์ตามที่แจ้ง)
+
+### ไฟล์ที่สร้างและอัปเดต
+- **[index.html](file:///D:/work/CEAI/Build-and-Launch-Productivity-App-with-AI/workshop-day1/p3-my-web/web/index.html)** — หน้าเว็บตามแบบใน `[[04-หน้าจอ]]` โหลด PapaParse `5.4.1` จาก CDN พร้อมหน้าต่างรายละเอียดทุน (Modal/Bottom Sheet)
+- **[style.css](file:///D:/work/CEAI/Build-and-Launch-Productivity-App-with-AI/workshop-day1/p3-my-web/web/style.css)** — สไตล์แบบ Mobile-First เน้นอ่านง่ายบนมือถือและแยกสีป้ายสถานะชัดเจน
+- **[app.js](file:///D:/work/CEAI/Build-and-Launch-Productivity-App-with-AI/workshop-day1/p3-my-web/web/app.js)** — โหลด `./data/grants.csv` ด้วย PapaParse ใช้วันที่อ้างอิง `2026-12-08` ตาม `[[03-นิยามและกติกา]]` พร้อมค้นหา กรองสถานะ/แหล่งทุน เรียงลำดับ และคัดลอกสรุปทุน
+- **[grants.csv](file:///D:/work/CEAI/Build-and-Launch-Productivity-App-with-AI/workshop-day1/p3-my-web/web/data/grants.csv)** — คัดลอกจาก `data/grants.csv` ครบทั้ง 8 ทุน
+- **[05-บันทึกการสร้าง.md](file:///D:/work/CEAI/Build-and-Launch-Productivity-App-with-AI/workshop-day1/p3-my-web/notes/05-%E0%B8%9A%E0%B8%B1%E0%B8%99%E0%B8%97%E0%B8%B6%E0%B8%81%E0%B8%81%E0%B8%B2%E0%B8%A3%E0%B8%AA%E0%B8%A3%E0%B9%89%E0%B8%B2%E0%B8%87.md)** — บันทึกผลตรวจรับทั้ง 5 ข้อ พร้อมเช็กลิสต์สำหรับคนตรวจด้วยตา (และอัปเดตลิงก์ใน [00-สารบัญ.md](file:///D:/work/CEAI/Build-and-Launch-Productivity-App-with-AI/workshop-day1/p3-my-web/notes/00-%E0%B8%AA%E0%B8%B2%E0%B8%A3%E0%B8%9A%E0%B8%B1%E0%B8%8D.md) แล้ว)
+
+### สรุปผลการตรวจรับ
+- **ผ่านการตรวจตรรกะและตัวเลข (ข้อ 1–4):** ทดสอบรันโค้ดจริงของ `web/app.js` คู่กับ `web/data/grants.csv` (และตรวจ Element ID ตรงกัน 33/33 จุด) ได้ผลตรงตาม `[[03-นิยามและกติกา]]` ทุกข้อ (`7` เปิดรับอยู่, `3` ใกล้ปิดรับ `G01`–`G03`, `1` ปิดรับแล้ว `G08`, วงเงินรวม `2,550,000 บาท`, `G01` อยู่บนสุด, การกรองแหล่งทุนและคำค้น `นวัตกรรม` ถูกต้อง)
+- **ต้องให้คนตรวจด้วยตาบนเบราว์เซอร์จริง (ข้อ 5 และหน้าเว็บจริง):** ตรวจการโหลด PapaParse จาก CDN และ `data/grants.csv` ผ่านเว็บเซิร์ฟเวอร์/โฮสต์ static, การแสดงผลบนจอมือถือ `375px`–`390px` (ไม่มีแถบเลื่อนแนวนอน), และการแตะเปิดรายละเอียด/ปุ่มคัดลอกสรุปทุนจริงครับ

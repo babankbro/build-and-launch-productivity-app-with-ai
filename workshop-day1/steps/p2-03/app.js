@@ -1,0 +1,509 @@
+(() => {
+  "use strict";
+
+  const CSV_PATH = "room-bookings.csv";
+  const START_HOUR = 8;
+  const END_HOUR = 17;
+  const START_MINUTES = START_HOUR * 60;
+  const END_MINUTES = END_HOUR * 60;
+  const TOTAL_MINUTES = END_MINUTES - START_MINUTES;
+  const PALETTE_COUNT = 6;
+
+  const THAI_WEEKDAYS = [
+    "วันอาทิตย์",
+    "วันจันทร์",
+    "วันอังคาร",
+    "วันพุธ",
+    "วันพฤหัสบดี",
+    "วันศุกร์",
+    "วันเสาร์",
+  ];
+
+  const THAI_SHORT_MONTHS = [
+    "ม.ค.",
+    "ก.พ.",
+    "มี.ค.",
+    "เม.ย.",
+    "พ.ค.",
+    "มิ.ย.",
+    "ก.ค.",
+    "ส.ค.",
+    "ก.ย.",
+    "ต.ค.",
+    "พ.ย.",
+    "ธ.ค.",
+  ];
+
+  const els = {
+    weekRange: document.getElementById("week-range"),
+    bookingCount: document.getElementById("booking-count"),
+    roomLegend: document.getElementById("room-legend"),
+    statusBanner: document.getElementById("status-banner"),
+    scheduleGrid: document.getElementById("schedule-grid"),
+    csvFileInput: document.getElementById("csv-file-input"),
+  };
+
+  function parseTimeToMinutes(timeStr) {
+    if (typeof timeStr !== "string") return null;
+    const match = timeStr.trim().match(/^(\d{1,2}):(\d{2})$/);
+    if (!match) return null;
+    const hours = Number(match[1]);
+    const minutes = Number(match[2]);
+    if (hours < 0 || hours > 23 || minutes < 0 || minutes > 59) return null;
+    return hours * 60 + minutes;
+  }
+
+  function parseIsoDate(dateStr) {
+    if (typeof dateStr !== "string") return null;
+    const match = dateStr.trim().match(/^(\d{4})-(\d{2})-(\d{2})$/);
+    if (!match) return null;
+    const year = Number(match[1]);
+    const month = Number(match[2]);
+    const day = Number(match[3]);
+    const date = new Date(year, month - 1, day);
+    if (
+      date.getFullYear() !== year ||
+      date.getMonth() !== month - 1 ||
+      date.getDate() !== day
+    ) {
+      return null;
+    }
+    return date;
+  }
+
+  function toIsoDate(date) {
+    const year = date.getFullYear();
+    const month = String(date.getMonth() + 1).padStart(2, "0");
+    const day = String(date.getDate()).padStart(2, "0");
+    return `${year}-${month}-${day}`;
+  }
+
+  function formatThaiDate(date) {
+    return `${date.getDate()} ${THAI_SHORT_MONTHS[date.getMonth()]} ${date.getFullYear()}`;
+  }
+
+  function formatHourLabel(hour) {
+    return `${String(hour).padStart(2, "0")}:00`;
+  }
+
+  function buildWeekDays(bookings) {
+    const validDates = bookings
+      .map((b) => parseIsoDate(b.date))
+      .filter(Boolean)
+      .sort((a, b) => a.getTime() - b.getTime());
+
+    const anchorDate = validDates.length > 0 ? validDates[0] : new Date();
+    const dayOfWeek = anchorDate.getDay();
+    const diffToMonday = dayOfWeek === 0 ? -6 : 1 - dayOfWeek;
+
+    const monday = new Date(
+      anchorDate.getFullYear(),
+      anchorDate.getMonth(),
+      anchorDate.getDate() + diffToMonday
+    );
+
+    const days = [];
+    for (let i = 0; i < 5; i += 1) {
+      const current = new Date(
+        monday.getFullYear(),
+        monday.getMonth(),
+        monday.getDate() + i
+      );
+      days.push({
+        dateObj: current,
+        isoDate: toIsoDate(current),
+        dayName: THAI_WEEKDAYS[current.getDay()],
+        displayDate: formatThaiDate(current),
+      });
+    }
+    return days;
+  }
+
+  function buildRoomPaletteMap(bookings) {
+    const uniqueRooms = Array.from(new Set(bookings.map((b) => b.room))).sort(
+      (a, b) => a.localeCompare(b, "th")
+    );
+    const map = new Map();
+    uniqueRooms.forEach((room, index) => {
+      map.set(room, `room-palette-${index % PALETTE_COUNT}`);
+    });
+    return map;
+  }
+
+  function normalizeRows(rawRows) {
+    const bookings = [];
+    for (const row of rawRows) {
+      const date = row["วันที่"] || "";
+      const startTime = row["เวลาเริ่ม"] || "";
+      const endTime = row["เวลาสิ้นสุด"] || "";
+      const room = row["ห้อง"] || "";
+      const title = row["หัวข้อ"] || "";
+      const startMinutes = parseTimeToMinutes(startTime);
+      const endMinutes = parseTimeToMinutes(endTime);
+
+      if (
+        !parseIsoDate(date) ||
+        startMinutes === null ||
+        endMinutes === null ||
+        endMinutes <= startMinutes
+      ) {
+        continue;
+      }
+
+      bookings.push({
+        id: row["เลขที่จอง"] || "",
+        date,
+        startTime,
+        endTime,
+        room,
+        title,
+        department: row["หน่วยงาน"] || "",
+        attendees: Number.parseInt(row["จำนวนผู้เข้าร่วม"], 10) || 0,
+        startMinutes,
+        endMinutes,
+      });
+    }
+    return bookings;
+  }
+
+  /**
+   * จัดคอลัมน์ย่อยสำหรับรายการที่เกิดขึ้นพร้อมกันในวันเดียวกัน
+   * เพื่อให้กล่องทุกรายการแสดงเคียงข้างกันได้โดยไม่ทับบังข้อความ
+   */
+  function layoutDayBookings(dayBookings) {
+    const sorted = [...dayBookings].sort((a, b) => {
+      if (a.startMinutes !== b.startMinutes) return a.startMinutes - b.startMinutes;
+      if (a.endMinutes !== b.endMinutes) return b.endMinutes - a.endMinutes;
+      return a.room.localeCompare(b.room, "th");
+    });
+
+    const clusters = [];
+    let currentCluster = [];
+    let clusterEnd = -1;
+
+    for (const item of sorted) {
+      if (currentCluster.length > 0 && item.startMinutes >= clusterEnd) {
+        clusters.push(currentCluster);
+        currentCluster = [];
+        clusterEnd = -1;
+      }
+      currentCluster.push(item);
+      clusterEnd = Math.max(clusterEnd, item.endMinutes);
+    }
+    if (currentCluster.length > 0) {
+      clusters.push(currentCluster);
+    }
+
+    const positioned = [];
+
+    for (const cluster of clusters) {
+      const laneEndTimes = [];
+      const laneItems = [];
+
+      for (const item of cluster) {
+        let laneIndex = laneEndTimes.findIndex((end) => end <= item.startMinutes);
+        if (laneIndex === -1) {
+          laneIndex = laneEndTimes.length;
+          laneEndTimes.push(item.endMinutes);
+          laneItems.push([]);
+        } else {
+          laneEndTimes[laneIndex] = item.endMinutes;
+        }
+        laneItems[laneIndex].push(item);
+        positioned.push({ booking: item, lane: laneIndex, totalLanes: 1, colSpan: 1 });
+      }
+
+      const totalLanes = laneEndTimes.length;
+      const clusterPositioned = positioned.slice(positioned.length - cluster.length);
+
+      for (const entry of clusterPositioned) {
+        entry.totalLanes = totalLanes;
+        let span = 1;
+        while (entry.lane + span < totalLanes) {
+          const nextLaneEvents = laneItems[entry.lane + span];
+          const blocked = nextLaneEvents.some(
+            (other) =>
+              other.startMinutes < entry.booking.endMinutes &&
+              entry.booking.startMinutes < other.endMinutes
+          );
+          if (blocked) break;
+          span += 1;
+        }
+        entry.colSpan = span;
+      }
+    }
+
+    return positioned;
+  }
+
+  function setStatus(message, isError = false) {
+    els.statusBanner.textContent = message;
+    els.statusBanner.classList.toggle("is-error", isError);
+    els.statusBanner.hidden = false;
+  }
+
+  function hideStatus() {
+    els.statusBanner.hidden = true;
+  }
+
+  function renderRoomLegend(roomPaletteMap) {
+    els.roomLegend.textContent = "";
+    if (roomPaletteMap.size === 0) {
+      els.roomLegend.hidden = true;
+      return;
+    }
+
+    const label = document.createElement("span");
+    label.className = "legend-label";
+    label.textContent = "ห้องประชุม:";
+    els.roomLegend.appendChild(label);
+
+    for (const [room, paletteClass] of roomPaletteMap.entries()) {
+      const item = document.createElement("span");
+      item.className = `legend-item ${paletteClass}`;
+
+      const swatch = document.createElement("span");
+      swatch.className = "legend-swatch";
+      swatch.setAttribute("aria-hidden", "true");
+
+      const text = document.createElement("span");
+      text.textContent = room;
+
+      item.appendChild(swatch);
+      item.appendChild(text);
+      els.roomLegend.appendChild(item);
+    }
+
+    els.roomLegend.hidden = false;
+  }
+
+  function createBookingCard(entry, roomPaletteMap) {
+    const { booking, lane, totalLanes, colSpan } = entry;
+    const clampedStart = Math.max(booking.startMinutes, START_MINUTES);
+    const clampedEnd = Math.min(booking.endMinutes, END_MINUTES);
+
+    const topPct = ((clampedStart - START_MINUTES) / TOTAL_MINUTES) * 100;
+    const heightPct = ((clampedEnd - clampedStart) / TOTAL_MINUTES) * 100;
+    const leftPct = (lane / totalLanes) * 100;
+    const widthPct = (colSpan / totalLanes) * 100;
+
+    const paletteClass = roomPaletteMap.get(booking.room) || "room-palette-0";
+    const card = document.createElement("article");
+    card.className = `booking-card ${paletteClass}`;
+    card.style.top = `calc(${topPct.toFixed(4)}% + 1px)`;
+    card.style.height = `calc(${heightPct.toFixed(4)}% - 2px)`;
+    card.style.left = `calc(${leftPct.toFixed(4)}% + 2px)`;
+    card.style.width = `calc(${widthPct.toFixed(4)}% - 4px)`;
+
+    const timeText = `${booking.startTime} – ${booking.endTime} น.`;
+    const tooltipLines = [
+      `${booking.room}`,
+      `${booking.title}`,
+      `เวลา: ${timeText}`,
+    ];
+    if (booking.id) tooltipLines.unshift(`เลขที่จอง: ${booking.id}`);
+    if (booking.department) tooltipLines.push(`หน่วยงาน: ${booking.department}`);
+    if (booking.attendees > 0) {
+      tooltipLines.push(`จำนวนผู้เข้าร่วม: ${booking.attendees} คน`);
+    }
+    card.title = tooltipLines.join("\n");
+
+    const timeEl = document.createElement("div");
+    timeEl.className = "booking-time";
+    timeEl.textContent = timeText;
+
+    const roomEl = document.createElement("div");
+    roomEl.className = "booking-room";
+    roomEl.textContent = booking.room;
+
+    const titleEl = document.createElement("div");
+    titleEl.className = "booking-title";
+    titleEl.textContent = booking.title;
+
+    card.appendChild(timeEl);
+    card.appendChild(roomEl);
+    card.appendChild(titleEl);
+
+    return card;
+  }
+
+  function renderSchedule(bookings) {
+    const weekDays = buildWeekDays(bookings);
+    const roomPaletteMap = buildRoomPaletteMap(bookings);
+
+    const firstDay = weekDays[0];
+    const lastDay = weekDays[weekDays.length - 1];
+    els.weekRange.textContent = `${firstDay.dayName}ที่ ${firstDay.displayDate} – ${lastDay.dayName}ที่ ${lastDay.displayDate} (เวลา 08:00 – 17:00 น.)`;
+
+    els.bookingCount.textContent = `ทั้งหมด ${bookings.length} รายการ`;
+    els.bookingCount.hidden = false;
+
+    renderRoomLegend(roomPaletteMap);
+
+    const byDate = new Map();
+    for (const day of weekDays) {
+      byDate.set(day.isoDate, []);
+    }
+    for (const booking of bookings) {
+      if (byDate.has(booking.date)) {
+        byDate.get(booking.date).push(booking);
+      }
+    }
+
+    els.scheduleGrid.textContent = "";
+
+    // Header Row
+    const headerRow = document.createElement("div");
+    headerRow.className = "schedule-header-row";
+
+    const cornerCell = document.createElement("div");
+    cornerCell.className = "time-header-cell";
+    cornerCell.textContent = "เวลา";
+    headerRow.appendChild(cornerCell);
+
+    for (const day of weekDays) {
+      const dayHeader = document.createElement("div");
+      dayHeader.className = "day-header-cell";
+
+      const nameEl = document.createElement("div");
+      nameEl.className = "day-header-name";
+      nameEl.textContent = day.dayName;
+
+      const dateEl = document.createElement("div");
+      dateEl.className = "day-header-date";
+      dateEl.textContent = day.displayDate;
+
+      dayHeader.appendChild(nameEl);
+      dayHeader.appendChild(dateEl);
+      headerRow.appendChild(dayHeader);
+    }
+
+    // Body Wrapper & Grid
+    const bodyWrap = document.createElement("div");
+    bodyWrap.className = "schedule-body-wrap";
+
+    const bodyRow = document.createElement("div");
+    bodyRow.className = "schedule-body-row";
+
+    // Left Time Axis (08:00 - 17:00)
+    const timeAxis = document.createElement("div");
+    timeAxis.className = "time-axis";
+    const totalHours = END_HOUR - START_HOUR;
+    for (let hour = START_HOUR; hour <= END_HOUR; hour += 1) {
+      const label = document.createElement("div");
+      label.className = "time-label";
+      label.style.top = `${((hour - START_HOUR) / totalHours) * 100}%`;
+      label.textContent = formatHourLabel(hour);
+      timeAxis.appendChild(label);
+    }
+    bodyRow.appendChild(timeAxis);
+
+    // Day Columns (Mon - Fri)
+    for (const day of weekDays) {
+      const dayCol = document.createElement("div");
+      dayCol.className = "day-column";
+      dayCol.dataset.date = day.isoDate;
+
+      const hourSlots = document.createElement("div");
+      hourSlots.className = "hour-slots";
+      for (let hour = START_HOUR; hour < END_HOUR; hour += 1) {
+        const slot = document.createElement("div");
+        slot.className = hour === 12 ? "hour-slot is-lunch" : "hour-slot";
+        hourSlots.appendChild(slot);
+      }
+
+      const eventsLayer = document.createElement("div");
+      eventsLayer.className = "events-layer";
+
+      const dayBookings = byDate.get(day.isoDate) || [];
+      const positioned = layoutDayBookings(dayBookings);
+      for (const entry of positioned) {
+        if (
+          entry.booking.endMinutes <= START_MINUTES ||
+          entry.booking.startMinutes >= END_MINUTES
+        ) {
+          continue;
+        }
+        eventsLayer.appendChild(createBookingCard(entry, roomPaletteMap));
+      }
+
+      dayCol.appendChild(hourSlots);
+      dayCol.appendChild(eventsLayer);
+      bodyRow.appendChild(dayCol);
+    }
+
+    bodyWrap.appendChild(bodyRow);
+    els.scheduleGrid.appendChild(headerRow);
+    els.scheduleGrid.appendChild(bodyWrap);
+    els.scheduleGrid.hidden = false;
+    hideStatus();
+  }
+
+  function parseCsvText(csvText) {
+    if (typeof Papa === "undefined") {
+      setStatus(
+        "ไม่สามารถโหลดไลบรารี PapaParse จาก CDN ได้ กรุณาตรวจสอบการเชื่อมต่ออินเทอร์เน็ตแล้วลองใหม่อีกครั้ง",
+        true
+      );
+      return;
+    }
+
+    const cleanText = csvText.replace(/^\uFEFF/, "");
+    const result = Papa.parse(cleanText, {
+      header: true,
+      skipEmptyLines: "greedy",
+      transformHeader: (header) => header.trim(),
+      transform: (value) => value.trim(),
+    });
+
+    if (result.errors && result.errors.length > 0 && result.data.length === 0) {
+      setStatus(`อ่านไฟล์ CSV ไม่สำเร็จ: ${result.errors[0].message}`, true);
+      return;
+    }
+
+    const bookings = normalizeRows(result.data || []);
+    if (bookings.length === 0) {
+      setStatus("ไม่พบข้อมูลการจองที่ถูกต้องในไฟล์ CSV", true);
+      els.scheduleGrid.hidden = true;
+      return;
+    }
+
+    renderSchedule(bookings);
+  }
+
+  async function loadDefaultCsv() {
+    setStatus(`กำลังอ่านข้อมูลจากไฟล์ ${CSV_PATH} ...`);
+    try {
+      const response = await fetch(CSV_PATH, { cache: "no-store" });
+      if (!response.ok) {
+        throw new Error(`HTTP ${response.status}`);
+      }
+      const csvText = await response.text();
+      parseCsvText(csvText);
+    } catch (err) {
+      setStatus(
+        `ไม่สามารถโหลดไฟล์ ${CSV_PATH} อัตโนมัติได้ (${err.message}) — หากเปิดไฟล์ตรงจากเครื่อง กรุณารันผ่าน npx serve หรือคลิกปุ่ม "เลือกไฟล์ CSV" ด้านบนขวา`,
+        true
+      );
+    }
+  }
+
+  function handleFileUpload(event) {
+    const file = event.target.files && event.target.files[0];
+    if (!file) return;
+
+    setStatus(`กำลังอ่านไฟล์ ${file.name} ...`);
+    const reader = new FileReader();
+    reader.onload = () => {
+      parseCsvText(String(reader.result || ""));
+    };
+    reader.onerror = () => {
+      setStatus(`เกิดข้อผิดพลาดขณะอ่านไฟล์ ${file.name}`, true);
+    };
+    reader.readAsText(file, "UTF-8");
+    event.target.value = "";
+  }
+
+  els.csvFileInput.addEventListener("change", handleFileUpload);
+  document.addEventListener("DOMContentLoaded", loadDefaultCsv);
+})();

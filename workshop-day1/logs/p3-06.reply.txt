@@ -1,0 +1,7 @@
+พบสาเหตุและแก้ไขเรียบร้อยแล้วครับ (ไม่ได้เปลี่ยนวิธีคำนวณหรือโค้ดใน [app.js](file:///D:/work/CEAI/Build-and-Launch-Productivity-App-with-AI/workshop-day1/p3-my-web/web/app.js))
+
+- **สาเหตุ:** ใน [app.js](file:///D:/work/CEAI/Build-and-Launch-Productivity-App-with-AI/workshop-day1/p3-my-web/web/app.js) สั่งซ่อนกล่องกำลังโหลดด้วย `els.loadingState.hidden = true` แล้ว แต่ใน [style.css](file:///D:/work/CEAI/Build-and-Launch-Productivity-App-with-AI/workshop-day1/p3-my-web/web/style.css) คลาส `.skeleton-list` กำหนด `display: flex;` ไว้ตรงๆ (รวมถึง `.search-clear` ที่ใช้ `display: inline-flex;`) ซึ่งไปทับกฎเริ่มต้น `[hidden] { display: none; }` ของเบราว์เซอร์ ทำให้กล่องสีเทายังค้างอยู่
+- **สิ่งที่แก้:** เพิ่มกฎ `[hidden] { display: none !important; }` ใน [style.css](file:///D:/work/CEAI/Build-and-Launch-Productivity-App-with-AI/workshop-day1/p3-my-web/web/style.css#L71-L73) เพื่อให้ทุกองค์ประกอบที่ติดแอตทริบิวต์ `hidden` หายไปทันทีเมื่อสั่งซ่อน และทดสอบซ้ำแล้วว่าตัวเลขตรวจสอบทั้งหมดยังคงตรงตามเดิม
+- **บันทึกงาน:** ต่อท้ายรายละเอียดสาเหตุและการแก้ไขลงใน [05-บันทึกการสร้าง.md](file:///D:/work/CEAI/Build-and-Launch-Productivity-App-with-AI/workshop-day1/p3-my-web/notes/05-%E0%B8%9A%E0%B8%B1%E0%B8%99%E0%B8%97%E0%B8%B6%E0%B8%81%E0%B8%81%E0%B8%B2%E0%B8%A3%E0%B8%AA%E0%B8%A3%E0%B9%89%E0%B8%B2%E0%B8%87.md) เรียบร้อยครับ
+
+ลองรีเฟรชหน้าเว็บในเบราว์เซอร์ได้เลยครับ (กด `Ctrl+Shift+R` หากเบราว์เซอร์แคชไฟล์ CSS เดิมไว้)

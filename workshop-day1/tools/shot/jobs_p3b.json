@@ -1,0 +1,1 @@
+[{"dir":"D:/work/CEAI/Build-and-Launch-Productivity-App-with-AI/workshop-day1/p3-my-web/web","out":"D:/work/CEAI/Build-and-Launch-Productivity-App-with-AI/workshop-day1/shots/p3-web-mobile2.jpg","mobile":true,"actions":[{"eval":"document.querySelector('#grants-list').scrollIntoView()"}]}]

@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ทุนวิจัยที่เปิดรับ — งานวิจัยและนวัตกรรม</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./style.css">
+  <script src="https://cdn.jsdelivr.net/npm/papaparse@5.4.1/papaparse.min.js" defer></script>
+  <script src="./app.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <div>
+        <p class="eyebrow">งานวิจัยและนวัตกรรมคณะ</p>
+        <h1 class="site-title">ทุนวิจัยที่เปิดรับ</h1>
+      </div>
+      <div class="ref-badge" id="ref-date-label">อ้างอิง ณ 8 ธ.ค. 2569</div>
+    </div>
+  </header>
+
+  <main class="container main-content">
+    <!-- แถบสรุปตัวเลขสำคัญ -->
+    <section class="kpi-section" aria-label="สรุปภาพรวมทุนวิจัย">
+      <div class="kpi-grid">
+        <button
+          type="button"
+          class="kpi-card kpi-card--interactive is-active"
+          id="kpi-open-btn"
+          data-status-shortcut="open"
+          aria-pressed="true"
+        >
+          <span class="kpi-label">เปิดรับอยู่</span>
+          <strong class="kpi-value" id="kpi-open-count">-</strong>
+          <span class="kpi-sub">ดูทั้งหมดที่ยื่นได้</span>
+        </button>
+
+        <button
+          type="button"
+          class="kpi-card kpi-card--urgent kpi-card--interactive"
+          id="kpi-soon-btn"
+          data-status-shortcut="soon"
+          aria-pressed="false"
+        >
+          <span class="kpi-label">ใกล้ปิดรับ (≤ 14 วัน)</span>
+          <strong class="kpi-value" id="kpi-soon-count">-</strong>
+          <span class="kpi-sub" id="kpi-earliest-hint">กำลังคำนวณ...</span>
+        </button>
+
+        <div class="kpi-card kpi-card--budget">
+          <span class="kpi-label">วงเงินรวมที่เปิดรับ</span>
+          <strong class="kpi-value" id="kpi-open-budget">-</strong>
+          <span class="kpi-sub">รวมเฉพาะทุนที่เปิดรับอยู่</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- แถบค้นหาและตัวกรอง -->
+    <section class="controls-section" aria-label="ค้นหาและกรองรายการทุน">
+      <div class="search-box">
+        <label class="sr-only" for="search-input">ค้นหาชื่อทุนหรือรหัสทุน</label>
+        <svg class="search-icon" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M10.5 3.75a6.75 6.75 0 1 0 4.24 12l4.75 4.75a.75.75 0 1 0 1.06-1.06l-4.75-4.75a6.75 6.75 0 0 0-5.3-10.94Zm-5.25 6.75a5.25 5.25 0 1 1 10.5 0 5.25 5.25 0 0 1-10.5 0Z" fill="currentColor"/>
+        </svg>
+        <input
+          id="search-input"
+          type="search"
+          class="search-input"
+          placeholder="ค้นหาชื่อทุน หรือรหัส (เช่น G01, นวัตกรรม)"
+          autocomplete="off"
+        >
+        <button type="button" id="search-clear-btn" class="search-clear" aria-label="ล้างคำค้นหา" hidden>×</button>
+      </div>
+
+      <div class="status-tabs" id="status-tabs" role="tablist" aria-label="กรองตามสถานะทุน">
+        <button type="button" class="status-tab is-active" role="tab" aria-selected="true" data-status="open">
+          เปิดรับอยู่ <span class="tab-count" data-count-for="open">0</span>
+        </button>
+        <button type="button" class="status-tab" role="tab" aria-selected="false" data-status="soon">
+          ใกล้ปิดรับ <span class="tab-count" data-count-for="soon">0</span>
+        </button>
+        <button type="button" class="status-tab" role="tab" aria-selected="false" data-status="closed">
+          ปิดรับแล้ว <span class="tab-count" data-count-for="closed">0</span>
+        </button>
+        <button type="button" class="status-tab" role="tab" aria-selected="false" data-status="all">
+          ทั้งหมด <span class="tab-count" data-count-for="all">0</span>
+        </button>
+      </div>
+
+      <div class="chip-group" id="source-chips" role="group" aria-label="กรองตามแหล่งทุน">
+        <button type="button" class="filter-chip is-active" data-source="all" aria-pressed="true">ทุกแหล่งทุน</button>
+      </div>
+
+      <div class="list-toolbar">
+        <p class="result-summary" id="result-summary" aria-live="polite">กำลังโหลดรายการทุน...</p>
+        <div class="sort-control">
+          <label for="sort-select" class="sort-label">เรียงตาม</label>
+          <select id="sort-select" class="sort-select">
+            <option value="deadline">ปิดรับเร็วสุดก่อน</option>
+            <option value="budget">วงเงินมากสุดก่อน</option>
+          </select>
+        </div>
+      </div>
+    </section>
+
+    <!-- รายการการ์ดทุนวิจัย -->
+    <section class="grants-section" aria-label="รายการทุนวิจัย">
+      <div id="loading-state" class="skeleton-list" aria-busy="true" aria-label="กำลังโหลดข้อมูลทุน">
+        <div class="skeleton-card"></div>
+        <div class="skeleton-card"></div>
+        <div class="skeleton-card"></div>
+      </div>
+
+      <div id="error-state" class="state-box state-box--error" role="alert" hidden>
+        <h2 class="state-title">ไม่สามารถโหลดไฟล์ข้อมูลทุนได้</h2>
+        <p class="state-desc" id="error-message">
+          กรุณาตรวจสอบว่าไฟล์ <code>data/grants.csv</code> อยู่ในโฟลเดอร์เดียวกัน และเปิดผ่านเว็บเซิร์ฟเวอร์ (เช่น GitHub Pages หรือ Live Server)
+        </p>
+      </div>
+
+      <div id="empty-state" class="state-box" role="status" hidden>
+        <h2 class="state-title">ไม่พบทุนที่ตรงกับเงื่อนไข</h2>
+        <p class="state-desc">ลองเปลี่ยนคำค้นหา สถานะ หรือแหล่งทุนที่เลือก</p>
+        <button type="button" id="reset-filters-btn" class="btn btn--secondary">ล้างตัวกรอง</button>
+      </div>
+
+      <ul id="grants-list" class="grants-list" role="list"></ul>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>แหล่งข้อมูล: <code>data/grants.csv</code> • หน้ารวมประกาศเบื้องต้นสำหรับตรวจสอบกำหนดปิดรับ (ไม่รับยื่นข้อเสนอผ่านเว็บนี้)</p>
+    </div>
+  </footer>
+
+  <!-- หน้าต่างรายละเอียดทุน -->
+  <div id="detail-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modal-title" hidden>
+    <div class="modal-sheet">
+      <div class="modal-header">
+        <div class="modal-meta-top">
+          <span id="modal-status-badge" class="badge"></span>
+          <span id="modal-grant-id" class="grant-id"></span>
+        </div>
+        <button type="button" id="modal-close-x" class="icon-close-btn" aria-label="ปิดหน้าต่าง">×</button>
+      </div>
+
+      <h2 id="modal-title" class="modal-title"></h2>
+      <p id="modal-source" class="modal-source"></p>
+
+      <div id="modal-deadline-box" class="deadline-box">
+        <span class="deadline-box-label">กำหนดปิดรับข้อเสนอ</span>
+        <strong id="modal-deadline-date" class="deadline-box-date"></strong>
+        <span id="modal-deadline-days" class="deadline-box-days"></span>
+      </div>
+
+      <dl class="detail-grid">
+        <div class="detail-item">
+          <dt>วงเงินสนับสนุน</dt>
+          <dd id="modal-budget"></dd>
+        </div>
+        <div class="detail-item">
+          <dt>ผู้ประสานงาน</dt>
+          <dd id="modal-coordinator"></dd>
+        </div>
+      </dl>
+
+      <div class="modal-actions">
+        <button type="button" id="modal-copy-btn" class="btn btn--primary">คัดลอกสรุปทุน</button>
+        <button type="button" id="modal-close-btn" class="btn btn--secondary">ปิด</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+</body>
+</html>

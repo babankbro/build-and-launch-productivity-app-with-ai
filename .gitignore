@@ -1,0 +1,35 @@
+# ของที่ติดตั้งหรือ build ได้ใหม่
+node_modules/
+.next/
+out/
+__pycache__/
+*.pyc
+*.tsbuildinfo
+next-env.d.ts
+
+# repo แยกที่อยู่บน GitHub แล้ว (clone ตามไกด์ในโน้ต 08)
+/elearning/
+/workshop-day1/p1-service-guide-template/
+
+# สำเนาสำหรับทดสอบ และ repo ซ้อน
+/workshop-day1/_clonetest/
+/workshop-day1/_agytest/
+/workshop-day1/remotes/
+/workshop-day1/p1-run/
+
+# log ดีบักของ Antigravity CLI (คำตอบของ AI อยู่ใน *.reply.txt)
+/workshop-day1/logs/*.agy.log
+/workshop-day1/logs/*.err.txt
+
+# ภาพหน้าจอดิบที่ยังไม่ได้ครอบข้อมูลส่วนตัว
+/workshop-day1/shots/agy/raw/
+
+# ไฟล์เฉพาะเครื่อง
+.obsidian/workspace*.json
+.env
+.env.local
+.DS_Store
+Thumbs.db
+
+# log ของเครื่องมือสร้างภาพ
+Assets/**/*.log

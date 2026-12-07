@@ -1,0 +1,30 @@
+เตรียมไฟล์สำหรับส่งงานเรียบร้อยแล้วครับ (ไม่ได้รันคำสั่ง `git` ใด ๆ)
+
+### 1. รายการไฟล์ทั้งหมดในโฟลเดอร์ (7 ไฟล์)
+| ไฟล์ | หน้าที่ |
+|---|---|
+| [index.html](file:///D:/work/CEAI/Build-and-Launch-Productivity-App-with-AI/workshop-day1/p2-room-schedule/index.html) | โครงสร้างหน้าเว็บทั้งหมด (การ์ดสรุป, แถบตัวกรอง, หัวข้อ/ช่วงสัปดาห์, คำอธิบายสี, ตารางรายสัปดาห์, รายการมือถือ, ตารางคู่ที่ชน, หน้าต่างรายละเอียด) และโหลด PapaParse ผ่าน CDN |
+| [style.css](file:///D:/work/CEAI/Build-and-Launch-Productivity-App-with-AI/workshop-day1/p2-room-schedule/style.css) | การออกแบบหน้าตา ฟอนต์ภาษาไทย (`IBM Plex Sans Thai`) สีประจำห้อง ป้ายสถานะ `ชน`/`เกินความจุ` หน้าต่างรายละเอียด และการปรับเลย์เอาต์บนมือถือ (`< 720px`) |
+| [app.js](file:///D:/work/CEAI/Build-and-Launch-Productivity-App-with-AI/workshop-day1/p2-room-schedule/app.js) | โหลดและแปลง CSV ด้วย PapaParse, ตรวจจับคู่เวลาชนกัน, ตรวจเกินความจุห้อง, จัดการตัวกรอง, เรนเดอร์ตาราง/รายการมือถือ/สรุปผล และจัดการเปิด-ปิดหน้าต่างรายละเอียดด้วยเมาส์และแป้นพิมพ์ |
+| [room-bookings.csv](file:///D:/work/CEAI/Build-and-Launch-Productivity-App-with-AI/workshop-day1/p2-room-schedule/room-bookings.csv) | ไฟล์ข้อมูลรายการจองห้องประชุมรายสัปดาห์ (40 รายการ, วันที่ 2026-12-14 ถึง 2026-12-18) |
+| [PLAN.md](file:///D:/work/CEAI/Build-and-Launch-Productivity-App-with-AI/workshop-day1/p2-room-schedule/PLAN.md) | เอกสารแผนการออกแบบและนิยามเวลาชนกันที่ใช้เป็นแนวทางพัฒนา |
+| [README.md](file:///D:/work/CEAI/Build-and-Launch-Productivity-App-with-AI/workshop-day1/p2-room-schedule/README.md) | คู่มืออธิบายการทำงานของเว็บ ไฟล์ข้อมูล นิยามเวลาชนกัน/ความจุห้อง วิธีรันด้วย `npx serve` และตัวเลขสำหรับตรวจความถูกต้อง |
+| [.gitignore](file:///D:/work/CEAI/Build-and-Launch-Productivity-App-with-AI/workshop-day1/p2-room-schedule/.gitignore) | ระบุไฟล์ระบบปฏิบัติการ (`.DS_Store`, `Thumbs.db`), ไฟล์ของ Editor (`.vscode/`, `.idea/`), `node_modules/` และไฟล์ชั่วคราวที่ไม่ต้องนำเข้า Git |
+
+---
+
+### 2. คำสั่ง Git สำหรับ Commit ครั้งแรกและ Push ขึ้น GitHub
+
+หลังจากสร้าง repository เปล่าบน GitHub แล้ว (ไม่ต้องติ๊กสร้าง README หรือ `.gitignore` ซ้ำ) ให้เปิด Terminal/PowerShell ในโฟลเดอร์นี้และรันตามลำดับครับ:
+
+```bash
+git init
+git add .
+git status
+git commit -m "Initial commit: weekly meeting room schedule web app"
+git branch -M main
+git remote add origin https://github.com/<USERNAME>/<REPO_NAME>.git
+git push -u origin main
+```
+
+*(แทนที่ `<USERNAME>` และ `<REPO_NAME>` ด้วยชื่อบัญชีและชื่อ repository จริงบน GitHub ของคุณครับ)*

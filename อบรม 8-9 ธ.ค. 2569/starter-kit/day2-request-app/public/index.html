@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ส่งคำขอบริการ</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="top">
+    <h1>ระบบรับคำขอบริการภายในหน่วยงาน</h1>
+    <nav><a class="active" href="index.html">ส่งคำขอ</a><a href="staff.html">เจ้าหน้าที่</a><a href="dashboard.html">Dashboard</a></nav>
+  </header>
+  <main>
+    <section class="card">
+      <h2>แบบฟอร์มคำขอบริการ</h2>
+      <form id="form" class="form-grid" novalidate>
+        <div><label for="title">หัวข้อ *</label><input id="title" name="title" required maxlength="200"></div>
+        <div><label for="unit">หน่วยงานของผู้ส่ง *</label><input id="unit" name="unit" required maxlength="200"></div>
+        <div><label for="type">ประเภทคำขอ *</label><select id="type" name="type" required><option value="">เลือกประเภท</option></select></div>
+        <div><label for="detail">รายละเอียด</label><textarea id="detail" name="detail" rows="4" maxlength="2000"></textarea></div>
+        <div><button type="submit">ส่งคำขอ</button></div>
+        <div id="msg" role="status"></div>
+      </form>
+    </section>
+  </main>
+  <script>
+    const form = document.getElementById('form');
+    const msg = document.getElementById('msg');
+    fetch('/api/options').then((r) => r.json()).then((o) => {
+      for (const t of o.types) form.type.add(new Option(t, t));
+    });
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      // ส่งข้อมูลจากฟอร์มไปที่ API ในรูปแบบ JSON
+      const data = Object.fromEntries(new FormData(form));
+      const res = await fetch('/api/requests', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data) });
+      const out = await res.json();
+      msg.className = res.ok ? 'msg' : 'msg error';
+      msg.textContent = res.ok ? `บันทึกแล้ว เลขอ้างอิงของคุณคือ ${out.ref} (สถานะ: ${out.status})` : out.error;
+      if (res.ok) form.reset();
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,93 @@
+[
+ {
+  "dir": "D:/work/CEAI/Build-and-Launch-Productivity-App-with-AI/workshop-day1/steps/p2-03",
+  "out": "D:/work/CEAI/Build-and-Launch-Productivity-App-with-AI/workshop-day1/shots/p2-03.jpg",
+  "height": 900
+ },
+ {
+  "dir": "D:/work/CEAI/Build-and-Launch-Productivity-App-with-AI/workshop-day1/steps/p2-04",
+  "out": "D:/work/CEAI/Build-and-Launch-Productivity-App-with-AI/workshop-day1/shots/p2-04.jpg",
+  "height": 760,
+  "read": "({red: document.querySelectorAll('.is-conflict').length, pill: document.querySelector('#conflict-count-pill')?.textContent.trim(), rows: document.querySelectorAll('#conflict-section tbody tr').length})"
+ },
+ {
+  "dir": "D:/work/CEAI/Build-and-Launch-Productivity-App-with-AI/workshop-day1/steps/p2-04",
+  "out": "D:/work/CEAI/Build-and-Launch-Productivity-App-with-AI/workshop-day1/shots/p2-04b.jpg",
+  "height": 520,
+  "actions": [
+   {
+    "eval": "document.querySelector('#conflict-section').scrollIntoView()"
+   }
+  ]
+ },
+ {
+  "dir": "D:/work/CEAI/Build-and-Launch-Productivity-App-with-AI/workshop-day1/steps/p2-06",
+  "out": "D:/work/CEAI/Build-and-Launch-Productivity-App-with-AI/workshop-day1/shots/p2-06.jpg",
+  "height": 900,
+  "read": "(() => ({total: document.querySelector('#stat-total-bookings')?.textContent.trim(), pairs: document.querySelector('#stat-conflict-pairs')?.textContent.trim(), top: document.querySelector('#stat-top-room')?.textContent.trim(), hours: document.querySelector('#stat-total-hours')?.textContent.trim(), overcap: document.querySelector('#stat-overcap-count')?.textContent.trim(), redBoxes: document.querySelectorAll('#schedule-grid .is-conflict').length, boxes: document.querySelectorAll('#schedule-grid [data-booking-uid]').length, overBadges: document.querySelectorAll('#schedule-grid .overcap-badge').length, summary: document.querySelector('#filter-result-summary')?.textContent.trim()}))()"
+ },
+ {
+  "dir": "D:/work/CEAI/Build-and-Launch-Productivity-App-with-AI/workshop-day1/steps/p2-07",
+  "out": "D:/work/CEAI/Build-and-Launch-Productivity-App-with-AI/workshop-day1/shots/p2-07.jpg",
+  "height": 900,
+  "actions": [
+   {
+    "select": [
+     "#filter-room",
+     "ห้องประชุม 2"
+    ]
+   }
+  ],
+  "read": "(() => ({total: document.querySelector('#stat-total-bookings')?.textContent.trim(), pairs: document.querySelector('#stat-conflict-pairs')?.textContent.trim(), top: document.querySelector('#stat-top-room')?.textContent.trim(), hours: document.querySelector('#stat-total-hours')?.textContent.trim(), overcap: document.querySelector('#stat-overcap-count')?.textContent.trim(), redBoxes: document.querySelectorAll('#schedule-grid .is-conflict').length, boxes: document.querySelectorAll('#schedule-grid [data-booking-uid]').length, overBadges: document.querySelectorAll('#schedule-grid .overcap-badge').length, summary: document.querySelector('#filter-result-summary')?.textContent.trim()}))()"
+ },
+ {
+  "dir": "D:/work/CEAI/Build-and-Launch-Productivity-App-with-AI/workshop-day1/steps/p2-07",
+  "out": "D:/work/CEAI/Build-and-Launch-Productivity-App-with-AI/workshop-day1/shots/p2-07x.jpg",
+  "height": 600,
+  "actions": [
+   {
+    "click": "#filter-conflicts-btn"
+   }
+  ],
+  "read": "(() => ({total: document.querySelector('#stat-total-bookings')?.textContent.trim(), pairs: document.querySelector('#stat-conflict-pairs')?.textContent.trim(), top: document.querySelector('#stat-top-room')?.textContent.trim(), hours: document.querySelector('#stat-total-hours')?.textContent.trim(), overcap: document.querySelector('#stat-overcap-count')?.textContent.trim(), redBoxes: document.querySelectorAll('#schedule-grid .is-conflict').length, boxes: document.querySelectorAll('#schedule-grid [data-booking-uid]').length, overBadges: document.querySelectorAll('#schedule-grid .overcap-badge').length, summary: document.querySelector('#filter-result-summary')?.textContent.trim()}))()"
+ },
+ {
+  "dir": "D:/work/CEAI/Build-and-Launch-Productivity-App-with-AI/workshop-day1/steps/p2-08",
+  "out": "D:/work/CEAI/Build-and-Launch-Productivity-App-with-AI/workshop-day1/shots/p2-08.jpg",
+  "mobile": true,
+  "read": "({hscroll: document.documentElement.scrollWidth > document.documentElement.clientWidth, gridVisible: getComputedStyle(document.querySelector('#schedule-grid')).display, listVisible: getComputedStyle(document.querySelector('#schedule-mobile-list')).display})"
+ },
+ {
+  "dir": "D:/work/CEAI/Build-and-Launch-Productivity-App-with-AI/workshop-day1/steps/p2-08",
+  "out": "D:/work/CEAI/Build-and-Launch-Productivity-App-with-AI/workshop-day1/shots/p2-08b.jpg",
+  "mobile": true,
+  "actions": [
+   {
+    "eval": "document.querySelector('#schedule-mobile-list').scrollIntoView()"
+   }
+  ]
+ },
+ {
+  "dir": "D:/work/CEAI/Build-and-Launch-Productivity-App-with-AI/workshop-day1/steps/p2-09",
+  "out": "D:/work/CEAI/Build-and-Launch-Productivity-App-with-AI/workshop-day1/shots/p2-09.jpg",
+  "height": 860,
+  "actions": [
+   {
+    "eval": "[...document.querySelectorAll('#schedule-grid [data-booking-uid]')].find(e => e.textContent.includes('ไซเบอร์')).click()"
+   }
+  ],
+  "read": "document.querySelector('#booking-detail-modal')?.innerText.slice(0, 400)"
+ },
+ {
+  "dir": "D:/work/CEAI/Build-and-Launch-Productivity-App-with-AI/workshop-day1/steps/p2-09",
+  "out": "D:/work/CEAI/Build-and-Launch-Productivity-App-with-AI/workshop-day1/shots/p2-final.jpg",
+  "height": 900,
+  "read": "(() => ({total: document.querySelector('#stat-total-bookings')?.textContent.trim(), pairs: document.querySelector('#stat-conflict-pairs')?.textContent.trim(), top: document.querySelector('#stat-top-room')?.textContent.trim(), hours: document.querySelector('#stat-total-hours')?.textContent.trim(), overcap: document.querySelector('#stat-overcap-count')?.textContent.trim(), redBoxes: document.querySelectorAll('#schedule-grid .is-conflict').length, boxes: document.querySelectorAll('#schedule-grid [data-booking-uid]').length, overBadges: document.querySelectorAll('#schedule-grid .overcap-badge').length, summary: document.querySelector('#filter-result-summary')?.textContent.trim()}))()"
+ },
+ {
+  "dir": "D:/work/CEAI/Build-and-Launch-Productivity-App-with-AI/workshop-day1/steps/p2-10",
+  "out": "D:/work/CEAI/Build-and-Launch-Productivity-App-with-AI/workshop-day1/shots/p2-10.jpg",
+  "height": 900,
+  "read": "(() => ({total: document.querySelector('#stat-total-bookings')?.textContent.trim(), pairs: document.querySelector('#stat-conflict-pairs')?.textContent.trim(), top: document.querySelector('#stat-top-room')?.textContent.trim(), hours: document.querySelector('#stat-total-hours')?.textContent.trim(), overcap: document.querySelector('#stat-overcap-count')?.textContent.trim(), redBoxes: document.querySelectorAll('#schedule-grid .is-conflict').length, boxes: document.querySelectorAll('#schedule-grid [data-booking-uid]').length, overBadges: document.querySelectorAll('#schedule-grid .overcap-badge').length, summary: document.querySelector('#filter-result-summary')?.textContent.trim()}))()"
+ }
+]

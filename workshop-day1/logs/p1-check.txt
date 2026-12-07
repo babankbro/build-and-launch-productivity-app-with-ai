@@ -1,0 +1,6 @@
+✓ certificate.md
+✓ it-repair.md
+✓ room-booking.md
+✓ supplies.md
+✓ vehicle-booking.md
+ตรวจ 5 ไฟล์ พบปัญหา 0 จุด

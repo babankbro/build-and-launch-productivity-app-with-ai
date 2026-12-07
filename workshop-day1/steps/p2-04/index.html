@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ตารางการใช้ห้องประชุมรายสัปดาห์</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.jsdelivr.net/npm/papaparse@5.4.1/papaparse.min.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <div class="page-shell">
+    <header class="page-header">
+      <div class="header-title-group">
+        <h1>ตารางการใช้ห้องประชุมรายสัปดาห์</h1>
+        <p id="week-range" class="header-subtitle">กำลังโหลดข้อมูลตารางการจอง...</p>
+      </div>
+      <div class="header-meta">
+        <a id="conflict-count-pill" class="meta-pill conflict-pill" href="#conflict-section" hidden></a>
+        <span id="booking-count" class="meta-pill" hidden></span>
+        <label class="file-upload-btn" for="csv-file-input">
+          เลือกไฟล์ CSV
+          <input id="csv-file-input" type="file" accept=".csv,text/csv" hidden>
+        </label>
+      </div>
+    </header>
+
+    <section id="room-legend" class="room-legend" aria-label="สัญลักษณ์สีห้องประชุม" hidden></section>
+
+    <section id="status-banner" class="status-banner" role="status" aria-live="polite">
+      กำลังอ่านข้อมูลจากไฟล์ room-bookings.csv ...
+    </section>
+
+    <main class="schedule-card" aria-label="ตารางการใช้ห้องประชุมรายสัปดาห์">
+      <div class="schedule-scroll">
+        <div id="schedule-grid" class="schedule-grid" hidden></div>
+      </div>
+    </main>
+
+    <section id="conflict-section" class="conflict-section" aria-label="รายการคู่ที่เวลาชนกัน" hidden></section>
+  </div>
+</body>
+</html>

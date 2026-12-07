@@ -1,0 +1,7 @@
+สร้างไฟล์ทั้ง 3 ไฟล์สำหรับขั้นแรกเรียบร้อยแล้วครับ (ยังไม่มีการตรวจเวลาชนกัน และไม่ได้เปิดเว็บเซิร์ฟเวอร์):
+
+- [index.html](file:///D:/work/CEAI/Build-and-Launch-Productivity-App-with-AI/workshop-day1/p2-room-schedule/index.html) — โครงสร้างหน้าเว็บภาษาไทย โหลด **PapaParse** จาก CDN (`jsdelivr`) พร้อมแถบชื่อสัปดาห์, สัญลักษณ์สีประจำห้อง, ปุ่มเลือกไฟล์ CSV สำรอง และพื้นที่ตารางรายสัปดาห์
+- [style.css](file:///D:/work/CEAI/Build-and-Launch-Productivity-App-with-AI/workshop-day1/p2-room-schedule/style.css) — จัดเลย์เอาต์ตารางคอลัมน์ **วันจันทร์–วันศุกร์** และแกนเวลา **08:00–17:00** (พร้อมเส้นแบ่งทุกครึ่งชั่วโมงและไฮไลต์ช่วงพักเที่ยง 12:00–13:00 อ่อน ๆ) และแยกโทนสีตามห้องประชุม
+- [app.js](file:///D:/work/CEAI/Build-and-Launch-Productivity-App-with-AI/workshop-day1/p2-room-schedule/app.js) — โหลดและแปลง [room-bookings.csv](file:///D:/work/CEAI/Build-and-Launch-Productivity-App-with-AI/workshop-day1/p2-room-schedule/room-bookings.csv) ด้วย PapaParse (ตัด UTF-8 BOM อัตโนมัติ), วางกล่องแต่ละรายการตามตำแหน่ง `เวลาเริ่ม`–`เวลาสิ้นสุด`, แสดง **เวลา**, **ชื่อห้อง**, และ **หัวข้อ** ในกล่อง และจัดคอลัมน์ย่อยเคียงข้างกันเมื่อมีการจองหลายรายการในช่วงเวลาเดียวกันของวันเพื่อไม่ให้กล่องบังกัน
+
+สามารถรัน `npx serve` ในโฟลเดอร์นี้เพื่อเปิดดูผลลัพธ์ได้เลยครับ เมื่อพร้อมทำขั้นต่อไป (เช่น ตรวจจับเวลาชนกัน แผงแจ้งเตือน และตัวกรองตาม [PLAN.md](file:///D:/work/CEAI/Build-and-Launch-Productivity-App-with-AI/workshop-day1/p2-room-schedule/PLAN.md)) แจ้งได้ทันทีครับ
