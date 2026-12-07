@@ -153,6 +153,11 @@ def pages(b):
         "lead": "ขั้นตอนติดตั้งทีละหน้าจออยู่ในเอกสาร 04 คู่มือติดตั้งเครื่องมือ (ฉบับละเอียด) หน้านี้เป็นรายการตรวจ",
         "body": (
             b.goal("ทุกเครื่องผ่านคำสั่งตรวจ 3 บรรทัด และเข้าสู่ระบบ Antigravity ได้ ก่อนเริ่มโจทย์ 1")
+            + '<div style="display:flex;gap:9mm;align-items:center;justify-content:center;padding:1mm 0">' + "".join(
+                f'<span style="display:inline-flex;flex-direction:column;align-items:center;gap:2px;font-size:10px;font-weight:600;color:#152849">'
+                f'<img src="logos/tools/{f_}.svg" style="height:8mm;width:8mm" alt="">{n_}</span>'
+                for f_, n_ in [("antigravity", "Antigravity"), ("nodedotjs", "Node.js"), ("git", "Git"), ("obsidian", "Obsidian"),
+                               ("googlechrome", "Chrome"), ("github", "GitHub"), ("vercel", "Vercel"), ("docker", "Docker")]) + "</div>"
             + b.sec("รายการเครื่องมือ", b.table(
                 ["เครื่องมือ", "ใช้ทำอะไร", "ใช้ในโจทย์", "ได้จาก", "ตรวจว่าพร้อม"],
                 [["**Antigravity**", "ผู้ช่วย AI ที่สร้างและแก้ไฟล์ในโฟลเดอร์ของเรา และรันคำสั่งให้", "1 2 3", "`antigravity.google/download`", "เปิดแอป เข้าสู่ระบบด้วย Gmail ส่วนตัว เห็นช่องพิมพ์คำสั่ง"],
