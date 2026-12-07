@@ -1,5 +1,5 @@
 """Modules 04-07: exercise 2 (two parts), exercise 3, going online."""
-from common import prompt, reply, file_excerpt, img, q
+from common import prompt, reply, file_excerpt, img, q, logo, logo_strip
 
 M, L, X = {}, {}, {}
 
@@ -411,6 +411,7 @@ M["06"] = f"""## วัตถุประสงค์การเรียนร
 
 ## 1. ทำไมเขียนความรู้ก่อน
 
+{logo_strip([("obsidian", "Obsidian"), ("markdown", "Markdown"), ("antigravity", "Antigravity")])}
 ```mermaid
 flowchart LR
   A["raw<br>ข้อความดิบจากไลน์ อีเมล"] --> B["notes 01–04<br>โจทย์ ข้อมูล กติกา หน้าจอ"]
@@ -421,7 +422,7 @@ flowchart LR
 ```
 
 - งานจริงมีกติกามากกว่าที่พิมพ์ในคำสั่งเดียวได้ โน้ตทำให้ AI อ่านกติกาเดิมทุกครั้ง
-- โน้ตใน Obsidian เป็นไฟล์ `.md` ธรรมดา Antigravity อ่านและเขียนได้โดยตรง ผู้เรียนเปิดอ่านและแก้ได้ในอีกหน้าต่าง
+- โน้ตใน {logo("obsidian", "Obsidian")}Obsidian เป็นไฟล์ `.md` ธรรมดา {logo("antigravity", "Antigravity")}Antigravity อ่านและเขียนได้โดยตรง ผู้เรียนเปิดอ่านและแก้ได้ในอีกหน้าต่าง
 - เมื่อเว็บผิด เราแก้ที่โน้ตแล้วสั่งสร้างใหม่ ความรู้ไม่หายไปกับบทสนทนา
 
 | โฟลเดอร์ใน `my-web-vault` | เก็บอะไร | ใครเขียน |
@@ -640,6 +641,7 @@ M["07"] = f"""## วัตถุประสงค์การเรียนร
 
 ## 1. จากเครื่องเราไปถึงลิงก์ออนไลน์
 
+{logo_strip([("git", "Git"), ("github", "GitHub"), ("vercel", "Vercel"), ("docker", "Docker")])}
 ```mermaid
 flowchart LR
   A["โฟลเดอร์ในเครื่อง"] -- "git commit" --> B["ประวัติในเครื่อง"]
@@ -651,7 +653,7 @@ flowchart LR
 - **push** คือส่ง commit ขึ้น GitHub
 - **Vercel** ดึงโค้ดจาก GitHub ไปเผยแพร่ และทำซ้ำเองทุกครั้งที่ push
 
-## 2. ส่งขึ้น GitHub
+## 2. {logo("github", "GitHub")}ส่งขึ้น GitHub
 
 1. ที่ `github.com` กด **New repository** ตั้งชื่อ เลือก **Public** และ **ไม่ติ๊ก** Add a README
 2. คัดลอกที่อยู่ repo ใหม่
@@ -677,7 +679,7 @@ git push -u origin main
 > [!WARNING]
 > repo แบบ Public ทุกคนเห็น ก่อน push ตรวจว่าไม่มีชื่อบุคคล เลขประจำตัว เบอร์โทรส่วนตัว รหัสผ่าน หรือไฟล์ในโฟลเดอร์ `raw` ที่ยังไม่ได้ลบข้อมูลส่วนบุคคล
 
-## 3. เผยแพร่ด้วย Vercel
+## 3. {logo("vercel", "Vercel")}เผยแพร่ด้วย Vercel
 
 1. ที่ `vercel.com` กด **Add New → Project**
 2. เลือก repo แล้วกด **Deploy**
@@ -689,7 +691,7 @@ git push -u origin main
 | โจทย์ 2 (3 ไฟล์) | ไม่ต้องตั้งค่า `index.html` ต้องอยู่ชั้นบนสุดของ repo |
 | โจทย์ 3 (เว็บอยู่ในโฟลเดอร์ `web`) | ตั้ง **Root Directory = web** |
 
-## 4. รันใน Docker ด้วย nginx
+## 4. {logo("docker", "Docker")}รันใน Docker ด้วย nginx
 
 เว็บทั้ง 3 โจทย์เป็นไฟล์ static จึงให้ AI สร้าง Dockerfile ได้ด้วยคำสั่งเดียว
 

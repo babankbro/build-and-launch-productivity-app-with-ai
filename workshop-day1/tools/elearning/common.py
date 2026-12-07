@@ -62,6 +62,17 @@ def img(path: str, caption: str) -> str:
     return f"![{caption}](/images/{path})\n"
 
 
+def logo(name: str, label: str = "") -> str:
+    """Inline tool logo (rendered small, without a caption)."""
+    return f"![{label or name}](/images/logos/{name}.svg)"
+
+
+def logo_strip(items) -> str:
+    """Row of logo cards: items = [(file name, label), ...]."""
+    cells = "".join(f'<span><img src="/images/logos/{n}.svg" alt="{l}">{l}</span>' for n, l in items)
+    return f'<div class="logo-strip">{cells}</div>\n'
+
+
 def q(n, question, choices, answer, explanation):
     keys = ["ก", "ข", "ค", "ง"]
     return {"id": n, "question": question, "choices": [{"key": k, "text": c} for k, c in zip(keys, choices)],

@@ -1,5 +1,5 @@
 """Modules 00-03: overview, tools, prompting, exercise 1."""
-from common import prompt, reply, file_excerpt, img, q, REPO
+from common import prompt, reply, file_excerpt, img, q, logo, logo_strip, REPO
 
 M, L, X = {}, {}, {}
 
@@ -43,6 +43,7 @@ flowchart LR
   D --> E["Vercel<br>เผยแพร่เองเมื่อ push"]
 ```
 
+{logo_strip([("obsidian", "Obsidian"), ("markdown", "Markdown"), ("nextdotjs", "Next.js"), ("github", "GitHub"), ("vercel", "Vercel")])}
 รูปแบบนี้มาจากเว็บรายวิชาที่ใช้สอนจริง ซึ่งเป็นต้นแบบของ template ในโจทย์ 1 และของเว็บ e-learning ที่ท่านกำลังอ่านอยู่
 
 {img("ref/ref-course-020.jpg", "เว็บรายวิชา EN-001-020 ต้นแบบของ template ในโจทย์ 1")}
@@ -163,16 +164,17 @@ M["01"] = f"""## วัตถุประสงค์การเรียนร
 
 ## 1. รายการเครื่องมือ
 
+{logo_strip([("antigravity", "Antigravity"), ("nodedotjs", "Node.js"), ("git", "Git"), ("obsidian", "Obsidian"), ("googlechrome", "Chrome"), ("github", "GitHub"), ("vercel", "Vercel"), ("docker", "Docker")])}
 | เครื่องมือ | ใช้ทำอะไร | ใช้ในโจทย์ | ได้จาก | ตรวจว่าพร้อม |
 |---|---|---|---|---|
-| **Antigravity** | ผู้ช่วย AI ที่สร้างและแก้ไฟล์ในโฟลเดอร์ของเรา และรันคำสั่งให้ | 1 2 3 | `antigravity.google/download` | เข้าสู่ระบบด้วย Gmail ส่วนตัว เห็นช่องพิมพ์คำสั่ง |
-| **Node.js** รุ่น LTS | รันเว็บในเครื่อง และ build เว็บโจทย์ 1 | 1 2 3 | `nodejs.org` | `node -v` ได้ v22.13 ขึ้นไป |
-| **Git** | clone โปรเจกต์ และส่งโค้ดขึ้น GitHub | 1 2 3 | `git-scm.com` | `git --version` ได้เลขรุ่น |
-| **Obsidian** | เขียนและอ่านโน้ตความรู้ของงาน | 3 | `obsidian.md` | เปิดโฟลเดอร์เป็น vault ได้ |
-| **Google Chrome** | เปิดเว็บ และดูขนาดมือถือด้วย F12 | 1 2 3 | `google.com/chrome` | เปิด `localhost:3000` ได้ |
-| บัญชี **GitHub** | ที่เก็บโค้ดออนไลน์ | ส่งงาน | `github.com` | เข้าสู่ระบบได้ |
-| บัญชี **Vercel** | เผยแพร่เว็บให้ได้ลิงก์ | ส่งงาน | `vercel.com` | เข้าด้วยบัญชี GitHub ได้ |
-| **Docker Desktop** | รันเว็บใน container | ท้ายวัน | `docker.com` | `docker run hello-world` |
+| {logo("antigravity", "Antigravity")}**Antigravity** | ผู้ช่วย AI ที่สร้างและแก้ไฟล์ในโฟลเดอร์ของเรา และรันคำสั่งให้ | 1 2 3 | `antigravity.google/download` | เข้าสู่ระบบด้วย Gmail ส่วนตัว เห็นช่องพิมพ์คำสั่ง |
+| {logo("nodedotjs", "Node.js")}**Node.js** รุ่น LTS | รันเว็บในเครื่อง และ build เว็บโจทย์ 1 | 1 2 3 | `nodejs.org` | `node -v` ได้ v22.13 ขึ้นไป |
+| {logo("git", "Git")}**Git** | clone โปรเจกต์ และส่งโค้ดขึ้น GitHub | 1 2 3 | `git-scm.com` | `git --version` ได้เลขรุ่น |
+| {logo("obsidian", "Obsidian")}**Obsidian** | เขียนและอ่านโน้ตความรู้ของงาน | 3 | `obsidian.md` | เปิดโฟลเดอร์เป็น vault ได้ |
+| {logo("googlechrome", "Chrome")}**Google Chrome** | เปิดเว็บ และดูขนาดมือถือด้วย F12 | 1 2 3 | `google.com/chrome` | เปิด `localhost:3000` ได้ |
+| {logo("github", "GitHub")}บัญชี **GitHub** | ที่เก็บโค้ดออนไลน์ | ส่งงาน | `github.com` | เข้าสู่ระบบได้ |
+| {logo("vercel", "Vercel")}บัญชี **Vercel** | เผยแพร่เว็บให้ได้ลิงก์ | ส่งงาน | `vercel.com` | เข้าด้วยบัญชี GitHub ได้ |
+| {logo("docker", "Docker")}**Docker Desktop** | รันเว็บใน container | ท้ายวัน | `docker.com` | `docker run hello-world` |
 
 ## 2. ดาวน์โหลดจากเว็บไซต์ทางการเท่านั้น
 
@@ -492,7 +494,8 @@ M["03"] = f"""## วัตถุประสงค์การเรียนร
 
 ## 1. template มีอะไรให้
 
-template นี้ย่อมาจากเว็บรายวิชาที่ใช้สอนจริง เหลือเฉพาะโครงเว็บ เมนู ช่องค้นหา และตัวอ่าน Markdown อยู่ที่ [{REPO.replace('.git', '').replace('https://', '')}]({REPO.replace('.git', '')})
+{logo_strip([("github", "GitHub"), ("git", "Git"), ("nextdotjs", "Next.js"), ("tailwindcss", "Tailwind CSS"), ("markdown", "Markdown"), ("antigravity", "Antigravity")])}
+template นี้ย่อมาจากเว็บรายวิชาที่ใช้สอนจริง เหลือเฉพาะโครงเว็บ เมนู ช่องค้นหา และตัวอ่าน Markdown อยู่ที่ {logo("github", "GitHub")}[{REPO.replace('.git', '').replace('https://', '')}]({REPO.replace('.git', '')})
 
 {img("e1/p1-00-home.jpg", "หน้าแรกของ template ก่อนแก้: 4 บริการตัวอย่าง 4 หมวด เมนูด้านซ้าย และช่องค้นหาด้านบน")}
 
