@@ -148,6 +148,7 @@ code { font-family: var(--mono); font-size: .9em; background: #eef1f6; border-ra
 .sec > h2 small { font-weight: 500; color: var(--muted); font-size: 10px; }
 .grid2 { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 3.2mm 5mm; }
 .grid3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 3mm 4mm; }
+.agystrip { display: grid; grid-template-columns: 29mm 34mm 36mm minmax(0, 1fr); gap: 3mm 4mm; align-items: start; }
 .g64 { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 3.2mm 5mm; }
 .g46 { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr); gap: 3.2mm 5mm; }
 .g37 { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2.1fr); gap: 3.2mm 5mm; }

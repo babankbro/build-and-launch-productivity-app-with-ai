@@ -81,6 +81,10 @@ for sub, names in plan.items():
     (img / sub).mkdir(parents=True, exist_ok=True)
     for n in names:
         shutil.copy2(shots / n, img / sub / n)
+# cropped screenshots of the Antigravity and Obsidian apps (run in the app on 8 Dec 2026, see logs/gui-run.md)
+(img / "agy").mkdir(parents=True, exist_ok=True)
+for p in sorted((shots / "agy" / "crop").glob("*.png")):
+    shutil.copy2(p, img / "agy" / p.name)
 (img / "setup").mkdir(parents=True, exist_ok=True)
 for n in ("06-node-download.jpg", "07-git-download.jpg", "08-agy-download.jpg"):
     shutil.copy2(WS.parent / "Assets" / "setup-guide" / n, img / "setup" / n)
