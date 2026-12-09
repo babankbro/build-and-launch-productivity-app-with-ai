@@ -4,6 +4,7 @@ usage: python -I build_content.py
 Sources: ../../prompts (exact prompts that were run), ../../logs (real replies), ../../shots (real screenshots).
 """
 import json
+import re
 import shutil
 import sys
 from pathlib import Path
@@ -11,6 +12,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import part_a  # noqa: E402
 import part_b  # noqa: E402
+import part_c  # noqa: E402
 from common import SITE, WS, prompt  # noqa: E402
 
 TITLES = {
@@ -22,11 +24,12 @@ TITLES = {
     "05": ("Exercise 2B · Improve UX/UI Step by Step", "โจทย์ 2 · ปรับ UX/UI ทีละเรื่อง"),
     "06": ("Exercise 3 · Knowledge First with Obsidian", "โจทย์ 3 · เขียนความรู้ก่อน แล้วสร้างเว็บของตนเอง"),
     "07": ("Go Online & Check Your Work", "ส่งขึ้นออนไลน์และตรวจงาน"),
+    "08": ("Supplement · GitHub, Vercel and Running Sites", "คู่มือเสริม · GitHub, Vercel และการรันเว็บ"),
 }
 
-M = {**part_a.M, **part_b.M}
-L = {**part_a.L, **part_b.L}
-X = {**part_a.X, **part_b.X}
+M = {**part_a.M, **part_b.M, **part_c.M}
+L = {**part_a.L, **part_b.L, **part_c.L}
+X = {**part_a.X, **part_b.X, **part_c.X}
 
 c = SITE / "content"
 for sub in ("modules", "labs", "exams", "downloads"):
@@ -55,6 +58,13 @@ for i, t in enumerate(P2, 1):
 out += ["## โจทย์ 3 · เว็บของตนเองจากคลังความรู้ (6 คำสั่ง)\n", "โฟลเดอร์ทำงาน: `my-web-vault` · บทเรียน: [บทที่ 06](/module/06) · ใบงาน: [Lab 06](/lab/06)\n"]
 for i, t in enumerate(P3, 1):
     out += [f"### 3.{i} {t}\n", prompt(f"p3/{i:02d}")]
+P8 = [("สร้าง repo และ push ครั้งแรก", part_c.P_CREATE), ("clone repo ลงโฟลเดอร์ใหม่", part_c.P_CLONE),
+      ("รันเว็บด้วย npx serve", part_c.P_RUN), ("หยุดเว็บเซิร์ฟเวอร์", part_c.P_STOP),
+      ("แก้เว็บ ยังไม่ commit", part_c.P_EDIT), ("commit และ push", part_c.P_PUSH)]
+out += ["## คู่มือเสริม · GitHub และ Vercel (6 คำสั่ง)\n",
+        "รันจริงเมื่อ 9 ธ.ค. 2569 · โฟลเดอร์ทำงาน: `room-schedule-demo` และ `clone-test` · บทเรียน: [บทที่ 08](/module/08) · ใบงาน: [Lab 08](/lab/08)\n"]
+for i, (t, text) in enumerate(P8, 1):
+    out += [f"### 8.{i} {t}\n", f"```prompt\n{text}\n```\n"]
 out += ["## คำสั่งสั้นที่ใช้ได้ทุกเมื่อ\n",
         "| สถานการณ์ | พิมพ์ว่า |\n|---|---|\n"
         "| ไม่แน่ใจว่า AI จะทำอะไร | ก่อนลงมือ บอกแผนเป็นข้อ ๆ ว่าจะแก้ไฟล์ใด แล้วรอฉันตอบ |\n"
@@ -89,8 +99,16 @@ for p in sorted((shots / "agy" / "crop").glob("*.png")):
 for n in ("06-node-download.jpg", "07-git-download.jpg", "08-agy-download.jpg"):
     shutil.copy2(WS.parent / "Assets" / "setup-guide" / n, img / "setup" / n)
 
+# supplementary guide (module 08): screenshots of the real run on 9 Dec 2026, see logs/gui-run.md
+guide_imgs = sorted(set(re.findall(r"/images/guide/([\w.-]+)", part_c.M["08"])))
+(img / "guide").mkdir(parents=True, exist_ok=True)
+for n in guide_imgs:
+    shutil.copy2(shots / "guide" / n, img / "guide" / n)
+
 d = c / "downloads"
 shutil.copy2(WS / "steps" / "p2-01" / "room-bookings.csv", d / "room-bookings.csv")
 shutil.copy2(next((WS / "p3-my-web" / "raw").glob("*.txt")), d / "grants-raw.txt")
 shutil.copy2(WS / "manual" / "manual.pdf", d / "manual-day1.pdf")
-print("modules", len(M), "labs", len(L), "exams", len(X), "images", sum(len(v) for v in plan.values()) + 3)
+shutil.copy2(WS / "manual" / "guide.pdf", d / "guide-github-vercel.pdf")
+print("modules", len(M), "labs", len(L), "exams", len(X), "images", sum(len(v) for v in plan.values()) + 3,
+      "guide images", len(guide_imgs))

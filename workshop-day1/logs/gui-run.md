@@ -309,3 +309,23 @@
 - แก้ข้อความและใส่ภาพหน้าจอแอปในคู่มือ เว็บ และสไลด์แล้ว (ดูหัวข้อ ใส่ภาพหน้าจอแอปแล้ว)
 - ยังไม่ได้ commit ภาพและบันทึกนี้ · โฟลเดอร์ `shots/agy/raw/` ที่มีภาพเห็นชื่อผู้ใช้ อยู่ใน `.gitignore` ของ repo หลักแล้ว
 - ผลงานของรอบนี้อยู่นอก repo: `D:\gui-run\workshop\my-service-guide` (โจทย์ 1 มี commit ในเครื่อง 1 ครั้ง ไม่ได้ push · มี node_modules 425 MB) · `Documents\gui-run\room-schedule` (โจทย์ 2) · `Documents\gui-run\my-web-vault` (โจทย์ 3) · `D:\gui-run\room-schedule` และ `D:\gui-run\my-web-vault` เป็นสำเนาที่ไม่ได้ใช้
+
+## คู่มือเสริม GitHub และ Vercel (9 ธ.ค. 2569)
+
+- คำขอ: เสริมคู่มือ 7 หัวข้อ (สร้าง repo · นำไฟล์เข้า repo · clone · รันด้วย node · gh และ token · นำเข้า Vercel · แก้เว็บแล้ว push ดู Vercel เปลี่ยน) ทุกหัวข้ออธิบาย 2 บรรทัด มีลำดับการกดและภาพหน้าจอจริง
+- ผลงาน: `manual/build_guide.py` + `manual/pages_guide.py` (ใช้ CSS และตัวช่วยของ `build_manual.py`) → `manual/guide.html` → `manual/guide.pdf` 11 หน้า ไม่มีหน้าล้น · คัดลอกไป `อบรม 8-9 ธ.ค. 2569/คู่มือเสริม - GitHub, Vercel และการรันเว็บด้วย Antigravity (11 หน้า).pdf`
+- ภาพทั้งหมดอยู่ใน `shots/guide/` (g1–g7) · Antigravity ถ่ายด้วย computer use · หน้า GitHub สาธารณะและเว็บ Vercel ถ่ายด้วย headless Chrome (`tools/shot/site.mjs`) · ฟอร์ม token ถ่ายใน browser ในแอป (กรอกแต่ไม่ได้กด Generate) · หน้า Vercel ผู้ใช้กดใน Chrome เอง แล้วถ่ายด้วย computer use (computer use กดในเบราว์เซอร์ไม่ได้)
+- repo ตัวอย่าง: https://github.com/babankbro/room-schedule-demo (Public) · โฟลเดอร์ต้นทาง `D:\gui-run\demo\room-schedule-demo` · โฟลเดอร์ clone `D:\gui-run\demo\clone-test`
+- commit: `331217f` เริ่มต้นโปรเจกต์เว็บตารางห้องประชุม (Antigravity ใช้ `gh repo create … --push`) · `7798515` แก้หัวข้อหน้าเว็บ (Antigravity แก้ `<title>` และ `<h1>` แล้ว push จาก clone-test มีกล่อง Allow `git push` 1 ครั้ง)
+- Vercel: โปรเจกต์ `room-schedule-demo` (Hobby · Preset Other · Root `./`) deploy ครั้งแรก 3 วินาที · https://room-schedule-demo.vercel.app · หลัง push `7798515` Vercel deploy ใหม่เอง สถานะบน GitHub `Vercel success Deployment has completed` เว็บเปลี่ยนภายในไม่ถึง 1 นาที
+- หยุด `npx serve` พอร์ต 3000 แล้วด้วยการสั่งใน Antigravity `หยุดเว็บเซิร์ฟเวอร์`
+- ความเป็นส่วนตัว: เบลอรูปโปรไฟล์ในหน้า Commits และหน้า Import ของ Vercel · เบลอชื่อ repo อื่นของบัญชีในรายการ Import · ครอบหน้า Vercel ให้พ้นแถบแท็บที่มีอีเมลรหัสเข้าสู่ระบบ
+- ข้อจำกัด: ภาพ `g6d-vercel-deployed.png` (Deployed to Production) มาจากภาพย่อ 0.35 เท่า ความคมต่ำ ถ้าต้องการภาพคมให้เปิดหน้านั้นอีกครั้งแล้วถ่ายใหม่
+
+### ขึ้นเว็บ e-learning (9 ธ.ค. 2569)
+
+- เพิ่มบทที่ 08 "คู่มือเสริม · GitHub, Vercel และการรันเว็บ" (บทเรียน ใบงาน แบบทดสอบ 6 ข้อ) สร้างจาก `tools/elearning/part_c.py` ซึ่งดึงคำสั่งจาก `manual/pages_guide.py` ให้ตรงกับ PDF
+- `build_content.py` คัดลอกภาพที่บทที่ 08 ใช้ 28 ภาพไป `elearning/public/images/guide` และ `manual/guide.pdf` ไป `content/downloads/guide-github-vercel.pdf`
+- หน้ารวมคำสั่งเพิ่ม 6 คำสั่ง (รวม 29) · การ์ดดาวน์โหลด PDF ในหน้าแรกและเมนูข้าง · บทที่ 07 ชี้ไปบทที่ 08 และเปลี่ยน Add New เป็น Create New ตามหน้าจอ Vercel จริง
+- e-learning commit `e0efa9d` push ขึ้น main แล้ว Vercel deploy สำเร็จ ตรวจ /module/08 /lab/08 /exam/08 /prompts และ PDF ได้ 200
+- ภาพ `g7-localhost-edited.jpg` กับ `g7-live-after.jpg` เป็นไฟล์เดียวกันทุกไบต์ เพราะถ่ายหน้าเว็บเดียวกันด้วยขนาดจอเดียวกัน (localhost:3000 และ vercel.app หลัง push)
